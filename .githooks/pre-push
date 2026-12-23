@@ -1,0 +1,14 @@
+#!/bin/sh
+# 擋直接 push 到 main／master：main 只經 PR 改（new-project 的 GITHUB.md）。AI 不得用 --no-verify 跳過；使用者自己可以。
+# 遠端還沒有這個分支（新 repo 第一次 push main）時放行。
+zero=0000000000000000000000000000000000000000
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ "$remote_sha" = "$zero" ] && [ "$local_sha" != "$zero" ] && continue
+  case "$remote_ref" in
+    refs/heads/main|refs/heads/master)
+      echo "pre-push：不直接 push 到 ${remote_ref#refs/heads/}，請開分支走 PR" >&2
+      exit 1
+      ;;
+  esac
+done
+exit 0

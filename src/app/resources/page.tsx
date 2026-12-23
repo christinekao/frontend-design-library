@@ -125,7 +125,7 @@ export default function DesignResourcesPage() {
             <div className="res-tags">{resource.tags.slice(0,6).map(tag=><span key={tag}>{tag}</span>)}</div>
             <div className="res-features"><strong>可以用來做什麼</strong><ul>{resource.features.map(feature=><li key={feature}><Check size={13}/>{feature}</li>)}</ul></div>
             {resource.kind==="frontend-qa" && <div className="res-qa-detail">
-              <div className="res-qa-status">尚未在 Job-Ops／Shared Harness 安裝或執行</div>
+              <div className="res-qa-status">尚未在個人專案或共用工具中安裝或執行</div>
               <strong>建議的 UI Acceptance 四層</strong>
               <ol>{resource.layers?.map(layer=><li key={layer.name}><b>{layer.name}</b><span>{layer.detail}</span></li>)}</ol>
               {resource.architecture&&<p><b>架構定位：</b>{resource.architecture.owner}<br/>Impeccable = Tool／Provider，不是架構負責人。</p>}
@@ -138,7 +138,7 @@ export default function DesignResourcesPage() {
         </article>)}
         {visible.length===0&&<div className="res-empty">找不到符合條件的資源。<button type="button" onClick={()=>{setSearch("");setFilter("all");}}>清除篩選</button></div>}
       </section>
-      <div className="res-usage-note"><ShieldCheck size={20}/><div><strong>收錄原則</strong><p>設計靈感與第三方素材需尊重原作授權；技術資源需區分「已收藏」、「已評估」與「已實際整合」。Impeccable 目前只是 Frontend QA 候選工具，尚未接入任何現有 Harness。</p></div></div>
+      <div className="res-usage-note"><ShieldCheck size={20}/><div><strong>收錄原則</strong><p>設計靈感與第三方素材需尊重原作授權；技術資源需區分「已收藏」、「已評估」與「已實際整合」。Impeccable 目前只是 Frontend QA 候選工具，尚未接入任何現有專案。</p></div></div>
       <footer>DESIGN ARCHIVE <span>RESOURCES / 網站與工具收藏 · GitHub JSON</span><span>2026</span></footer>
     </main>
   </div>;

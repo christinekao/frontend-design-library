@@ -23,9 +23,9 @@ jobs:
       - name: Install Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version-file: .nvmrc
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: Build static Next.js export
         env:
           DEPLOY_GITHUB_PAGES: 'true'
@@ -50,3 +50,10 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Check live site
+        env:
+          SITE: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          for path in "" prompts/ resources/; do
+            curl -fsSL --retry 6 --retry-delay 10 --retry-all-errors -o /dev/null -w '%{http_code} %{url_effective}\n' "${SITE%/}/$path"
+          done
