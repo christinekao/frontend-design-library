@@ -22,8 +22,8 @@
 
 | 資料 | 格式 |
 |---|---|
-| 風格 | `src/data/styles.ts` 的 `StyleEntry`；ID `STYLE-001` 起 |
-| 繪圖 Prompt | `src/data/illustration-prompts.ts` 的 `IllustrationPromptEntry`；ID `DRAW-001` 起；`provenance` 記錄 Prompt 與圖片來源 |
+| 風格 | `src/data/styles.ts` 的 `StyleEntry`；精選 ID `STYLE-001` 起 |
+| 繪圖 Prompt | `src/data/illustration-prompts.ts` 的 `IllustrationPromptEntry`；精選 ID `DRAW-001` 起；`provenance` 記錄 Prompt 與圖片來源 |
 | 設計資源 | `src/app/resources/page.tsx` 的型別；ID `RES-001` 起 |
 | 風格索引（給 AI） | `styles/index.json`；路徑從 repo 根目錄算起 |
 
@@ -43,4 +43,8 @@
 
 `npm test` 會檢查 ID、載入與使用、圖片、風格清單與索引路徑是否一致。
 
-**上架新的繪圖 Prompt 前先處理編號衝突**：訪客自訂的 Prompt 從「目前最大編號＋1」開始編號，和之後上架的精選 Prompt 會撞號；撞號時 `src/app/prompts/page.tsx` 會把訪客本機的那一筆濾掉並存回 `localStorage`，資料就消失。
+**編號分兩段**（`src/data/personal-ids.ts`）：精選資料用 1～10000 號，訪客自訂的 Prompt 與風格從 10001 號開始，上架新的精選資料不會和訪客資料相撞。
+
+- 舊版存下的自訂編號（例如 `DRAW-007`）在載入或匯入時加 10000，變成 `DRAW-10007`；換過去若和同一批的另一筆撞號，改用下一個空號，兩筆都保留。
+- 匯入的資料和本機已有的同編號時，以匯入的為準（還原備份）。
+- `/prompts/#DRAW-xxx` 先找精選；沒有這筆精選時，才找換號後的自訂資料。
