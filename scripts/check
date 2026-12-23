@@ -1,0 +1,22 @@
+#!/bin/sh
+# 專案的驗收入口。每次 git commit 時 presubmit 會執行它（只跑快速檢查）；
+# 交付前執行 scripts/check --full（加上和部署相同的靜態匯出）。
+# 通過時只印一行；失敗時才印出失敗那一步的輸出。
+cd "$(dirname "$0")/.." || exit 1
+n=0
+run() {
+  out=$("$@" 2>&1) || { printf 'FAIL: %s\n%s\n' "$*" "$out" >&2; exit 1; }
+  n=$((n + 1))
+}
+
+# 多餘檔案；CI 沒有 ~/.agents，只在本機跑
+[ -f "$HOME/.agents/bin/check-clutter" ] && run python3 -I "$HOME/.agents/bin/check-clutter"
+
+run npm run typecheck
+run npm test
+
+if [ "${1:-}" = "--full" ]; then
+  run env DEPLOY_GITHUB_PAGES=true npm run build
+  for page in index prompts/index resources/index; do run test -s "out/$page.html"; done
+fi
+echo "scripts/check：$n 項通過"

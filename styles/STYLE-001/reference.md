@@ -31,13 +31,13 @@
 
 | Component | 描述 | 適合場景 | 參考圖 |
 |---|---|---|---|
-| `IllustratedHero` | 海景＋纜車插畫、旅遊標題、日期、倒數膠囊 | 專案首頁、旅遊首頁 | [hero_mobile](reference_images/hero_mobile.jpg) |
-| `SectionNav` | 頂部航班／行程／準備標籤，選中項為粉色膠囊 | 單頁多章節瀏覽 | [hero_alternate](reference_images/hero_alternate.jpg) |
-| `FlightTicketCard` | 色塊卡片頂部與粗框，左右時間／機場資訊 | 交通、預約、票券摘要 | [flight_cards](reference_images/flight_cards.jpg) |
-| `DayStepper` | 橫向線條＋圓點＋日期，選取時圖示和日期色塊移動 | 多日行程、進度導覽 | [day_selector](reference_images/day_selector.jpg) |
-| `DaySummaryCard` | 淺色卡片、插畫縮圖、Day N、小標題與住宿描述 | 每日摘要、活動分類 | [day_4_timeline](reference_images/day_4_timeline.jpg) |
-| `ActivityTimeline` | 左側時刻＋垂直虛線圓點、右側活動卡片 | 行程、流程、活動排程 | [day_3_timeline](reference_images/day_3_timeline.jpg) |
-| `TransportPill` | 交通圖示＋帶顏色的小膠囊，例如地鐵／計程車／飛機 | 活動屬性、類別 | [day_5_timeline](reference_images/day_5_timeline.jpg) |
+| `IllustratedHero` | 海景＋纜車插畫、旅遊標題、日期、倒數膠囊 | 專案首頁、旅遊首頁 | hero_mobile |
+| `SectionNav` | 頂部航班／行程／準備標籤，選中項為粉色膠囊 | 單頁多章節瀏覽 | hero_alternate |
+| `FlightTicketCard` | 色塊卡片頂部與粗框，左右時間／機場資訊 | 交通、預約、票券摘要 | flight_cards |
+| `DayStepper` | 橫向線條＋圓點＋日期，選取時圖示和日期色塊移動 | 多日行程、進度導覽 | day_selector |
+| `DaySummaryCard` | 淺色卡片、插畫縮圖、Day N、小標題與住宿描述 | 每日摘要、活動分類 | day_4_timeline |
+| `ActivityTimeline` | 左側時刻＋垂直虛線圓點、右側活動卡片 | 行程、流程、活動排程 | day_3_timeline |
+| `TransportPill` | 交通圖示＋帶顏色的小膠囊，例如地鐵／計程車／飛機 | 活動屬性、類別 | day_5_timeline |
 
 ## 近似色彩 Token（視覺推估，非原始網站 CSS）
 
@@ -83,14 +83,16 @@ TravelPlannerPage
 
 ## 參考圖索引
 
-- [主視覺](reference_images/hero_mobile.jpg)
-- [航班卡片](reference_images/flight_cards.jpg)
-- [每日日期切換](reference_images/day_selector.jpg)
-- [第 3 天時間軸](reference_images/day_3_timeline.jpg)
-- [第 4 天時間軸](reference_images/day_4_timeline.jpg)
-- [第 5 天時間軸](reference_images/day_5_timeline.jpg)
-- [滾動後的畫面](reference_images/day_5_scrolled.jpg)
-- [作者心得截圖](reference_images/author_implementation_notes.jpg)
+原始截圖的著作權屬原作者，本 repo 刻意不收錄圖檔；以下只列檔名，供對照上表。
+
+- 主視覺（`hero_mobile.jpg`）
+- 航班卡片（`flight_cards.jpg`）
+- 每日日期切換（`day_selector.jpg`）
+- 第 3 天時間軸（`day_3_timeline.jpg`）
+- 第 4 天時間軸（`day_4_timeline.jpg`）
+- 第 5 天時間軸（`day_5_timeline.jpg`）
+- 滾動後的畫面（`day_5_scrolled.jpg`）
+- 作者心得截圖（`author_implementation_notes.jpg`）
 
 ## 如何使用這筆收藏
 

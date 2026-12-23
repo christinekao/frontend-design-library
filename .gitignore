@@ -2,6 +2,58 @@ node_modules/
 .next/
 out/
 .env*
-!.env.example
 .DS_Store
 *.tsbuildinfo
+
+# ── new-project 標準（~/.agents/skills/new-project）──
+# 系統與編輯器（下一行結尾含兩個 CR 字元，對應 macOS 資料夾圖示檔）
+Icon
+.vscode/
+.idea/
+.claude/settings.local.json
+# Claude Code 的 worktree 與 agent 記憶：本機用，不進 git（專案事實寫在 DEVNOTE 等紀錄檔）
+.claude/worktrees/
+.claude/agent-memory/
+# 專案自己產生、不進 git 的東西（new-project skill 五區）
+/local/
+/data/
+/secrets/
+# 依賴、建置、快取
+.pnpm-store/
+.tools/
+.npm-cache/
+.venv/
+__pycache__/
+*.pyc
+dist/
+build/
+coverage/
+test-results/
+playwright-report/
+# 機密（應該放在 secrets/ 或 Keychain；這裡是第二道防線）
+.env
+.env.*
+!.env.example
+.dev.vars
+.auth/
+*cookie*.json
+*.cookies.txt
+cookies.txt
+*.pem
+*.p12
+*.pfx
+.netrc
+id_rsa*
+id_ed25519*
+credentials.json
+service-account*.json
+storage_state.json
+*.key
+
+# 工作紀錄：放在專案根目錄，只留本機，不進這個公開 repo
+/DEVNOTE.md
+/DECISIONS.md
+/BUGS.md
+
+# Next.js 自動產生（next dev／build／typegen）
+next-env.d.ts

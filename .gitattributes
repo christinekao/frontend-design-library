@@ -1,0 +1,5 @@
+# ── new-project 標準 ──
+# 專案紀錄大多只往後加；合併分支時保留兩邊的內容，合併後再整理重複處
+DEVNOTE.md merge=union
+DECISIONS.md merge=union
+BUGS.md merge=union

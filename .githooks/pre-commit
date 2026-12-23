@@ -1,0 +1,3 @@
+#!/bin/sh
+# 每次 commit 前執行全域的 presubmit：機密檢查，有 scripts/check 就一起跑。AI 不得用 --no-verify 跳過；使用者自己可以。
+exec python3 -I "$HOME/.agents/bin/presubmit"

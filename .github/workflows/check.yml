@@ -1,0 +1,18 @@
+# PR 和 main 都跑 scripts/check --full；job 名稱 check 是 main 保護要求的檢查。
+# 新的檢查加進 scripts/check，不寫在這裡。
+name: check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc }
+      - run: npm ci --no-audit --no-fund
+      - run: scripts/check --full
