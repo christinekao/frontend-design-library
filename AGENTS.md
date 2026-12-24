@@ -21,7 +21,7 @@
 | 要找 | 位置 |
 |---|---|
 | 四個頁面 | `src/app/page.tsx`（風格收藏）、`src/app/components/`（元件 Prompt）、`src/app/prompts/`、`src/app/resources/` |
-| 網站顯示的資料 | `src/data/`：`styles.ts`、`illustration-prompts.ts`、`drawing-prompts/DRAW-*.json`、`resources/RES-*.json` |
+| 網站顯示的資料 | `src/data/` 的 JSON：`style-entries/STYLE-*.json`、`drawing-prompts/DRAW-*.json`、`resources/RES-*.json`、`components/COMP-*.json`；型別和載入在 `styles.ts`、`illustration-prompts.ts`、`src/app/components/page.tsx` |
 | 小元件與 Prompt 模板 | `src/data/components/COMP-*.json`（一個元件一檔）、學習用範本與授權 `src/data/component-sources.json`、每次都要守的要求 `src/data/component-rules.json`、預覽 `src/components/component-previews/`；`liked` 只在擁有者親口說喜歡時改成 `true`（同時把 `status` 改成 `confirmed`），不要替擁有者挑 |
 | 給 AI 工具讀的風格說明 | `styles/`：從 `styles/index.json` 找風格，用法見 `styles/choose-style.md` |
 | 網站圖片 | `public/assets/`，來源說明在 `README.md` |

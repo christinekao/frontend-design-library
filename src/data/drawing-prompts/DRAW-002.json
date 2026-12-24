@@ -1,0 +1,21 @@
+{
+  "id": "DRAW-002",
+  "title": "紙張拼貼 · 午後咖啡館",
+  "description": "以不規則紙張切片、低彩度材質及層次陰影創造編輯插畫。",
+  "prompt": "Create an original editorial cut-paper collage illustration of a quiet neighborhood coffee shop on a bright afternoon. Layered hand-cut paper shapes with gently uneven contours; warm terracotta, dusty yellow, muted forest green and parchment colors; subtle natural paper texture, gentle offset paper shadows and clean simplified composition. A large storefront window, an outdoor round table, a tiny potted plant and warm sunlight. Graphic, poetic, tactile, nostalgic, no text, no logo, 4:3.",
+  "negativePrompt": "Plastic 3D renders, metallic highlights, photorealism, neon palette, hard perfect edges, text, watermark.",
+  "tags": [
+    "Editorial",
+    "Collage",
+    "Paper Texture",
+    "Warm"
+  ],
+  "model": "模型不限（提示詞範例）",
+  "aspectRatio": "4:3",
+  "notes": "SVG 是可視化畫風示意，不是 AI 繪圖模型生成成品。",
+  "imageDataUrl": "",
+  "preview": "paper-cafe",
+  "sourceUrl": "",
+  "createdAt": "2026-10-24",
+  "origin": "example"
+}

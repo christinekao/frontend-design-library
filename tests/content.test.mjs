@@ -11,6 +11,7 @@ const jsonFiles = (dir) => readdirSync(dir).filter((name) => name.endsWith(".jso
 for (const [dir, loader] of [
   ["src/data/drawing-prompts", "src/data/illustration-prompts.ts"],
   ["src/data/resources", "src/app/resources/page.tsx"],
+  ["src/data/style-entries", "src/data/styles.ts"],
   ["src/data/components", "src/app/components/page.tsx"],
 ]) {
   test(`${dir}：ID 等於檔名，而且網站有載入並使用`, () => {
@@ -25,10 +26,11 @@ for (const [dir, loader] of [
   });
 }
 
-test("Prompt 圖片都指向 public/ 裡存在的檔案", () => {
+test("有上傳範例圖的 Prompt，圖片都指向 public/ 裡存在的檔案", () => {
   const dir = "src/data/drawing-prompts";
   for (const name of jsonFiles(dir)) {
     const entry = readJson(join(dir, name));
+    if (entry.preview !== "uploaded") continue; // DRAW-001～003 用本站自繪的 SVG 預覽，沒有圖片檔
     for (const key of ["imageDataUrl", "imageFullUrl"]) {
       assert.ok(entry[key]?.startsWith(SITE), `${name} ${key} 不是本站網址`);
       const file = join("public", entry[key].slice(SITE.length));
@@ -40,7 +42,7 @@ test("Prompt 圖片都指向 public/ 裡存在的檔案", () => {
 test("網站、styles/index.json 與資料夾的風格一致，路徑都存在", () => {
   const { items } = readJson("styles/index.json");
   const folders = readdirSync("styles", { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name);
-  const onSite = [...readFileSync("src/data/styles.ts", "utf8").matchAll(/\bid: "(STYLE-\d+)"/g)].map((m) => m[1]);
+  const onSite = jsonFiles("src/data/style-entries").map((name) => readJson(join("src/data/style-entries", name)).id);
   assert.deepEqual(items.map((item) => item.id).sort(), folders.sort());
   assert.deepEqual(onSite.sort(), folders.sort());
   for (const item of items) {

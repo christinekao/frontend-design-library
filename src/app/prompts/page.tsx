@@ -125,7 +125,7 @@ export default function IllustrationPromptPage() {
           </div>
           <div className="ill-sheet" style={{marginTop:17}}><span className="section-kicker">VISUAL STYLE / 畫風索引</span><h2>畫風標籤</h2><div className="ill-tags">{current.tags.map(tag=><span key={tag}>{tag}</span>)}</div><div className="ill-keyline"/><div className="ill-props"><div><b>生成模型</b>{current.model||"未指定"}</div><div><b>畫面比例</b>{current.aspectRatio}</div></div>{current.sourceUrl&&<p>參考連結：<a href={current.sourceUrl} target="_blank" rel="noopener noreferrer">{current.sourceUrl}</a></p>}</div>
         </div><div>
-          {(current.id==="DRAW-004" || current.id==="DRAW-005" || current.id==="DRAW-006")&&<div className="ill-alert" style={{marginBottom:17,display:"flex",gap:12,alignItems:"center",justifyContent:"space-between",flexWrap:"wrap"}}>
+          {current.origin==="example"&&<div className="ill-alert" style={{marginBottom:17,display:"flex",gap:12,alignItems:"center",justifyContent:"space-between",flexWrap:"wrap"}}>
             <span>原始 Prompt 已版本化保存在 GitHub JSON，網站會從同一份資料讀取。</span>
             <a className="ill-btn" href={`https://github.com/christinekao/frontend-design-library/blob/main/src/data/drawing-prompts/${current.id}.json`} target="_blank" rel="noreferrer noopener">查看 JSON 原始資料 ↗</a>
           </div>}
