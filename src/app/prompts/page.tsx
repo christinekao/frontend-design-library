@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, BookImage, Check, Clipboard, Download, FilePlus2, ImagePlus, Layers3, SwatchBook, Pencil, Search, Trash2, Upload, X } from "lucide-react";
-import { ILLUSTRATION_EXAMPLES, nextDrawingId, type IllustrationPromptEntry } from "@/data/illustration-prompts";
+import { ILLUSTRATION_EXAMPLES, type IllustrationPromptEntry } from "@/data/illustration-prompts";
+import { nextPersonalId, toPersonalId, withPersonalIds } from "@/data/personal-ids";
 import { IllustrationPreview } from "@/components/illustrations/IllustrationPreview";
 import "./prompt-library.css";
 
@@ -61,13 +62,13 @@ export default function IllustrationPromptPage() {
   const formFileInput=useRef<HTMLInputElement>(null);
   const all=useMemo(()=>[...ILLUSTRATION_EXAMPLES,...personal],[personal]);
   const current=all.find(x=>x.id===selected);
-  useEffect(()=>{const hash=decodeURIComponent(window.location.hash.slice(1));if(/^DRAW-\d{3,}$/.test(hash))setSelected(hash);},[]);
+  useEffect(()=>{const hash=decodeURIComponent(window.location.hash.slice(1));if(/^DRAW-\d{3,}$/.test(hash))setSelected(ILLUSTRATION_EXAMPLES.some(x=>x.id===hash)?hash:toPersonalId(hash));},[]);
   const visible=all.filter(x=>(category==="全部" || (category==="我的收藏" ? x.origin==="local" : x.tags.includes(category))) &&
     `${x.id} ${x.title} ${x.description} ${x.tags.join(" ")} ${x.prompt}`.toLowerCase().includes(search.trim().toLowerCase()));
 
   useEffect(()=>{try {
     const stored=localStorage.getItem(STORAGE_KEY);
-    if(stored){const value:unknown=JSON.parse(stored);if(Array.isArray(value)) setPersonal(value.filter(validate).filter(x=>x.origin!=="example"&&!ILLUSTRATION_EXAMPLES.some(y=>y.id===x.id)).map(x=>({...x,origin:"local" as const})));}
+    if(stored){const value:unknown=JSON.parse(stored);if(Array.isArray(value)) setPersonal(withPersonalIds(value.filter(validate).filter(x=>x.origin!=="example")).map(x=>({...x,origin:"local" as const})));}
   }catch{} setLoaded(true);},[]);
   useEffect(()=>{if(!loaded)return;try {localStorage.setItem(STORAGE_KEY,JSON.stringify(personal));}catch{setNotice("瀏覽器儲存空間不足，請匯出備份並減少圖片數量");}},[personal,loaded]);
   useEffect(()=>{if(!notice)return;const timer=window.setTimeout(()=>setNotice(""),4000);return()=>window.clearTimeout(timer);},[notice]);
@@ -82,7 +83,7 @@ export default function IllustrationPromptPage() {
   function save(){
     if(!form.title.trim()||!form.prompt.trim()){setNotice("請填寫名稱與 Prompt 內容");return;}
     if(form.sourceUrl && !/^https:\/\//i.test(form.sourceUrl)){setNotice("來源連結必須以 https:// 開頭");return;}
-    const id=editing||nextDrawingId(all);
+    const id=editing||nextPersonalId("DRAW",personal);
     const entry:IllustrationPromptEntry={...form,id,title:form.title.trim(),prompt:form.prompt.trim(),tags:form.tags.filter(Boolean),origin:"local",createdAt:new Date().toISOString().slice(0,10)};
     setPersonal(previous=>editing?previous.map(x=>x.id===editing?entry:x):[...previous,entry]);
     setOpenForm(false);setSelected(id);setCategory("全部");setSearch("");setNotice("已儲存在目前瀏覽器；不會自動同步到 GitHub");
@@ -94,7 +95,7 @@ export default function IllustrationPromptPage() {
     if(file.size>20*1024*1024)throw Error("備份檔案過大");
     const value:unknown=JSON.parse(await file.text());const rows=Array.isArray(value)?value:(value&&typeof value==="object"&&(value as {items?:unknown}).items);
     if(!Array.isArray(rows))throw Error("無效的備份格式");
-    const imported=rows.filter(validate).filter(x=>!ILLUSTRATION_EXAMPLES.some(y=>y.id===x.id)).map(x=>({...x,origin:"local" as const}));
+    const imported=withPersonalIds(rows.filter(validate).filter(x=>x.origin!=="example")).map(x=>({...x,origin:"local" as const}));
     if(!imported.length)throw Error("沒有可匯入的個人紀錄");
     setPersonal(previous=>[...previous.filter(x=>!imported.some(y=>y.id===x.id)),...imported]);
     setNotice(`已匯入 ${imported.length} 筆 Prompt`);

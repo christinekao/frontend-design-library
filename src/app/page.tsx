@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Archive, ArrowLeft, ArrowRight, BookImage, Check, ClipboardCopy, Download, ExternalLink, Layers3, Palette, SwatchBook, Plus, Search, Trash2, Upload, X, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { curatedStyles, getStylePrompt, type StyleEntry } from "@/data/styles";
+import { nextPersonalId, withPersonalIds } from "@/data/personal-ids";
 import { Style001ComponentBoard, Style001VariationStudio } from "@/components/style001/Style001Board";
 import { Style001Cover } from "@/components/style001/Style001Cover";
 
@@ -51,7 +52,7 @@ export default function Home() {
 
   useEffect(() => { try {
     const raw = localStorage.getItem(STORE);
-    if (raw) { const obj: unknown = JSON.parse(raw); if (Array.isArray(obj)) setAdded(obj.filter(validate).map(x=>({...x, origin: "local" as const}))); }
+    if (raw) { const obj: unknown = JSON.parse(raw); if (Array.isArray(obj)) setAdded(withPersonalIds(obj.filter(validate)).map(x=>({...x, origin: "local" as const}))); }
     const privateRefs = localStorage.getItem(REFERENCE_STORE);
     if (privateRefs) { const obj: unknown = JSON.parse(privateRefs); if (Array.isArray(obj)) setReferencePhotos(obj.filter(x => typeof x === "string" && /^data:image\/(jpeg|png|webp);base64,/.test(x)).slice(0, 10)); }
   } catch { /* No browser backup found */ } setReady(true); }, []);
@@ -66,8 +67,7 @@ export default function Home() {
   function storeEntry() {
     if (!form.title.trim()) { setNotice("請輸入收藏名稱"); return; }
     if (form.sourceUrl && !/^https?:\/\//i.test(form.sourceUrl)) { setNotice("來源網址需以 https:// 開頭"); return; }
-    const highest = Math.max(1, ...all.map(x=>parseInt(x.id.split("-")[1],10)||0));
-    const id = editing || `STYLE-${String(highest+1).padStart(3,"0")}`;
+    const id = editing || nextPersonalId("STYLE", added);
     const original = all.find(x=>x.id===editing);
     const entry: StyleEntry = {
       id, title:form.title.trim(),subtitle: original?.subtitle || "自行新增的設計參考", category:original?.category||"Other",
@@ -91,7 +91,7 @@ export default function Home() {
       const json: unknown = JSON.parse(await file.text());
       const obj = json as { items?: unknown; referenceImages?: unknown };
       if (!Array.isArray(obj?.items)) throw Error("備份格式不正確");
-      const localItems = obj.items.filter(validate).filter(x=>x.id!=="STYLE-001").map(x=>({...x, origin:"local" as const}));
+      const localItems = withPersonalIds(obj.items.filter(validate).filter(x=>x.id!=="STYLE-001")).map(x=>({...x, origin:"local" as const}));
       setAdded(current=>[...current.filter(x=>!localItems.some(y=>y.id===x.id)),...localItems]);
       if (Array.isArray(obj.referenceImages)) setReferencePhotos(obj.referenceImages.filter((x:unknown):x is string=>typeof x === "string" && /^data:image\/(jpeg|png|webp);base64,/.test(x)).slice(0,10));
       setNotice(`已匯入 ${localItems.length} 筆本機收藏`);
