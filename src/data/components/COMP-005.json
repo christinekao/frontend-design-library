@@ -1,0 +1,39 @@
+{
+  "id": "COMP-005",
+  "title": "Neobrutalism components",
+  "author": "neobrutalism.dev",
+  "sourceUrl": "https://neobrutalism.dev/",
+  "kind": "component-library",
+  "kindLabel": "元件庫",
+  "ownerStatus": "liked-source",
+  "ownerStatusNote": "目前收藏的是這個來源的整體風格，具體要保留哪個元件還沒指定。",
+  "pickedComponents": [],
+  "verifiedTraits": [
+    "React＋Tailwind 的元件庫，大多以 shadcn/ui 為基礎（官方文件）",
+    "粗獷主義風格，配色大膽、有辨識度（官方文件）",
+    "有按鈕、卡片、表單、對話框、表格、圖表等 60 多個元件（官方文件）"
+  ],
+  "traitsCheckedAt": "2026-12-24",
+  "fitsFor": [
+    "工具型網頁",
+    "需要很多表單和按鈕的介面"
+  ],
+  "fitsForNote": "適合的情境是推論，未驗證。",
+  "license": "MIT（官方文件）",
+  "promptTemplate": "你是資深前端工程師兼 UI 設計師。請參考「Neobrutalism components」（neobrutalism.dev，https://neobrutalism.dev/）的設計語言，幫我做［元件或頁面］，內容是［我的內容］。\n\n參考來源已知的特徵：\n- React＋Tailwind 的元件庫，大多以 shadcn/ui 為基礎（官方文件）\n- 粗獷主義風格，配色大膽、有辨識度（官方文件）\n- 有按鈕、卡片、表單、對話框、表格、圖表等 60 多個元件（官方文件）\n\n我想保留的特徵：［我想保留的特徵］\n\n請用自己的 HTML／CSS 重做，不要複製原始碼、圖片或文案。做完後列出哪些地方是照參考做的、哪些是你自己決定的。",
+  "templateVariables": [
+    {
+      "key": "元件或頁面",
+      "description": "例如作品集首頁、價目表卡片、登入表單"
+    },
+    {
+      "key": "我的內容",
+      "description": "這次要放進去的實際文字、圖片或資料"
+    },
+    {
+      "key": "我想保留的特徵",
+      "description": "從這個來源裡指定要保留的部分；沒填時 AI 只參考上面已知的特徵"
+    }
+  ],
+  "createdAt": "2026-12-24"
+}

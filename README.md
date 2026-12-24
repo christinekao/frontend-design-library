@@ -10,6 +10,7 @@
 - STYLE-001：視覺規則、色票，並標明哪些是觀察、哪些是推論
 - 元件展示板與三組替換內容的變體範例
 - 自訂主題後複製或下載 AI Prompt（網站本身不呼叫 AI）
+- 元件 Prompt：喜歡的版型和元件庫，各附一段可以直接複製給 AI 的 Prompt 模板
 - 繪圖 Prompt 與設計資源收藏
 
 自己新增的內容只存在目前的瀏覽器，不會上傳，也不會跨裝置同步；要備份或搬移請匯出 JSON。
@@ -28,6 +29,8 @@ npm run dev
 ## 給 AI 工具使用
 
 從 [styles/choose-style.md](styles/choose-style.md) 開始，它會用 [styles/index.json](styles/index.json) 找到適合的風格說明。
+
+要照某個喜歡的元件做，讀 `src/data/components/COMP-*.json` 的 `promptTemplate`，並遵守 `src/data/component-rules.json`。
 
 ## 圖片與內容來源
 

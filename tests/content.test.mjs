@@ -11,6 +11,7 @@ const jsonFiles = (dir) => readdirSync(dir).filter((name) => name.endsWith(".jso
 for (const [dir, loader] of [
   ["src/data/drawing-prompts", "src/data/illustration-prompts.ts"],
   ["src/data/resources", "src/app/resources/page.tsx"],
+  ["src/data/components", "src/app/components/page.tsx"],
 ]) {
   test(`${dir}：ID 等於檔名，而且網站有載入並使用`, () => {
     const source = readFileSync(loader, "utf8");
@@ -47,6 +48,24 @@ test("網站、styles/index.json 與資料夾的風格一致，路徑都存在",
       assert.ok(existsSync(item[key]), `${item.id} ${key} 找不到 ${item[key]}`);
     }
   }
+});
+
+test("元件 Prompt：欄位齊全，模板用到的變數都有說明，擁有者還沒挑的不會被填上", () => {
+  const dir = "src/data/components";
+  for (const name of jsonFiles(dir)) {
+    const entry = readJson(join(dir, name));
+    for (const key of ["title", "author", "sourceUrl", "kindLabel", "ownerStatusNote", "license", "promptTemplate", "traitsCheckedAt"]) {
+      assert.ok(typeof entry[key] === "string" && entry[key].trim(), `${name} 缺 ${key}`);
+    }
+    assert.ok(entry.sourceUrl.startsWith("https://"), `${name} 來源不是 https`);
+    assert.ok(Array.isArray(entry.verifiedTraits) && entry.verifiedTraits.length, `${name} 沒有已查證的特徵`);
+    assert.ok(Array.isArray(entry.pickedComponents), `${name} pickedComponents 要是陣列`);
+    const used = [...entry.promptTemplate.matchAll(/［([^］]+)］/g)].map((m) => m[1]);
+    const described = entry.templateVariables.map((v) => v.key);
+    assert.deepEqual([...new Set(used)].sort(), [...described].sort(), `${name} 模板變數和說明不一致`);
+  }
+  const { rules } = readJson("src/data/component-rules.json");
+  assert.ok(rules.length > 0, "component-rules.json 沒有規則");
 });
 
 test("Markdown 的相對連結都存在", () => {

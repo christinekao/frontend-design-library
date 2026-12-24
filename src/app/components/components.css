@@ -1,0 +1,19 @@
+.cmp-item{grid-template-columns:1fr}
+.cmp-rules{background:#fff;border:1px solid #e1e7df;border-radius:17px;padding:18px 24px;margin:0 0 22px}
+.cmp-rules strong{font-size:12px;color:#354d3a}
+.cmp-rules ul{list-style:none;padding:0;margin:10px 0 8px;display:grid;gap:7px}
+.cmp-rules li{display:flex;align-items:start;gap:8px;font-size:12px;color:#53645a;line-height:1.5}
+.cmp-rules li svg{flex:none;color:#92ab93;margin-top:2px}
+.cmp-rules p{margin:0;font-size:11px;color:#849184}
+.cmp-picked{background:#f6f8f4;border:1px dashed #c9d6c8;border-radius:10px;padding:12px 14px;margin:6px 0 16px}
+.cmp-picked strong{font-size:11px;color:#354d3a}
+.cmp-picked p,.cmp-picked li{font-size:11px;color:#6b7b6e;line-height:1.6;margin:6px 0 0}
+.cmp-picked ul{margin:6px 0 0;padding-left:18px}
+.res-tags .cmp-note{background:none;color:#97a397;padding:5px 0}
+.cmp-prompt pre{white-space:pre-wrap;word-break:break-word;font-size:11px;line-height:1.7;color:#3f5245;margin:10px 0}
+.cmp-prompt button{display:inline-flex;align-items:center;gap:5px}
+.cmp-prompt dl{margin:0;display:grid;gap:6px}
+.cmp-prompt dl div{display:flex;gap:8px;font-size:10px;line-height:1.6}
+.cmp-prompt dt{font-weight:800;color:#3c5342;flex:none}
+.cmp-prompt dd{margin:0;color:#6b7b6e}
+@media(max-width:700px){.cmp-rules{padding:16px 17px}}

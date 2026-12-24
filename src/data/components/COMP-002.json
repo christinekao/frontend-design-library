@@ -1,0 +1,38 @@
+{
+  "id": "COMP-002",
+  "title": "Dimension",
+  "author": "HTML5 UP",
+  "sourceUrl": "https://html5up.net/dimension",
+  "kind": "template",
+  "kindLabel": "網站版型",
+  "ownerStatus": "liked-source",
+  "ownerStatusNote": "目前收藏的是這個來源的整體風格，具體要保留哪個元件還沒指定。",
+  "pickedComponents": [],
+  "verifiedTraits": [
+    "單頁網站，各段內容是點選選單後才打開的浮層頁面，不另外載入新頁（官方介紹）",
+    "打開內容時有景深效果（官方介紹）"
+  ],
+  "traitsCheckedAt": "2026-12-24",
+  "fitsFor": [
+    "個人名片頁",
+    "只有幾段介紹的小網站"
+  ],
+  "fitsForNote": "適合的情境是推論，未驗證。",
+  "license": "HTML5 UP 的授權條款這次沒有在官方頁面上查到，使用原始碼前要先確認。",
+  "promptTemplate": "你是資深前端工程師兼 UI 設計師。請參考「Dimension」（HTML5 UP，https://html5up.net/dimension）的設計語言，幫我做［元件或頁面］，內容是［我的內容］。\n\n參考來源已知的特徵：\n- 單頁網站，各段內容是點選選單後才打開的浮層頁面，不另外載入新頁（官方介紹）\n- 打開內容時有景深效果（官方介紹）\n\n我想保留的特徵：［我想保留的特徵］\n\n請用自己的 HTML／CSS 重做，不要複製原始碼、圖片或文案。做完後列出哪些地方是照參考做的、哪些是你自己決定的。",
+  "templateVariables": [
+    {
+      "key": "元件或頁面",
+      "description": "例如作品集首頁、價目表卡片、登入表單"
+    },
+    {
+      "key": "我的內容",
+      "description": "這次要放進去的實際文字、圖片或資料"
+    },
+    {
+      "key": "我想保留的特徵",
+      "description": "從這個來源裡指定要保留的部分；沒填時 AI 只參考上面已知的特徵"
+    }
+  ],
+  "createdAt": "2026-12-24"
+}
