@@ -1,0 +1,32 @@
+{
+  "id": "COMP-007",
+  "name": "分頁列",
+  "type": "navigation",
+  "typeLabel": "導覽",
+  "sourceId": "massively",
+  "status": "candidate",
+  "liked": false,
+  "basedOn": "官方 demo 的分頁：數字 1、2、3，省略號，8、9、10 和 Next。",
+  "description": "置中的分頁列，目前頁數用實心方框標出，中間用省略號，最後是「下一頁」。",
+  "keep": [
+    "目前頁一眼看得出",
+    "按鈕之間間距一致"
+  ],
+  "previewKey": "pagination",
+  "promptTemplate": "你是資深前端工程師兼 UI 設計師。請幫我做一個「分頁列」（導覽），用在［用在哪裡］，內容是［我的內容］。\n\n樣子：置中的分頁列，目前頁數用實心方框標出，中間用省略號，最後是「下一頁」。\n要注意：\n- 目前頁一眼看得出\n- 按鈕之間間距一致\n\n這個元件參考的是 HTML5 UP 的「Massively」（https://html5up.net/massively）。請用自己的 HTML／CSS 寫，不要複製原始碼、圖片或文字。\n配色和字型照［我的網站風格］調整。做完後列出哪些地方是照參考做的、哪些是你自己決定的。",
+  "templateVariables": [
+    {
+      "key": "用在哪裡",
+      "description": "例如作品集首頁、部落格文章頁、設定頁"
+    },
+    {
+      "key": "我的內容",
+      "description": "這次要放進去的實際文字、圖片或資料"
+    },
+    {
+      "key": "我的網站風格",
+      "description": "例如沿用網站現有配色、或指定另一個喜歡的風格"
+    }
+  ],
+  "createdAt": "2026-12-24"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "COMP-008",
+  "name": "可收合側欄",
+  "type": "navigation",
+  "typeLabel": "導覽",
+  "sourceId": "editorial",
+  "status": "candidate",
+  "liked": false,
+  "basedOn": "官方介紹：可以切換開關的側欄，加上手風琴式選單。",
+  "description": "左側一條可以收起的側欄，裡面有搜尋框和分組選單；點分組標題會展開或收起底下的連結。",
+  "keep": [
+    "收起時內容區自動變寬",
+    "分組展開時箭頭轉向"
+  ],
+  "previewKey": "sidebar",
+  "promptTemplate": "你是資深前端工程師兼 UI 設計師。請幫我做一個「可收合側欄」（導覽），用在［用在哪裡］，內容是［我的內容］。\n\n樣子：左側一條可以收起的側欄，裡面有搜尋框和分組選單；點分組標題會展開或收起底下的連結。\n要注意：\n- 收起時內容區自動變寬\n- 分組展開時箭頭轉向\n\n這個元件參考的是 HTML5 UP 的「Editorial」（https://html5up.net/editorial）。請用自己的 HTML／CSS 寫，不要複製原始碼、圖片或文字。\n配色和字型照［我的網站風格］調整。做完後列出哪些地方是照參考做的、哪些是你自己決定的。",
+  "templateVariables": [
+    {
+      "key": "用在哪裡",
+      "description": "例如作品集首頁、部落格文章頁、設定頁"
+    },
+    {
+      "key": "我的內容",
+      "description": "這次要放進去的實際文字、圖片或資料"
+    },
+    {
+      "key": "我的網站風格",
+      "description": "例如沿用網站現有配色、或指定另一個喜歡的風格"
+    }
+  ],
+  "createdAt": "2026-12-24"
+}

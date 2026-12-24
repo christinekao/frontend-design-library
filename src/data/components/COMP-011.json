@@ -1,0 +1,32 @@
+{
+  "id": "COMP-011",
+  "name": "手繪框表單",
+  "type": "form",
+  "typeLabel": "表單",
+  "sourceId": "doodlecss",
+  "status": "candidate",
+  "liked": false,
+  "basedOn": "官方 README：在最外層加 doodle class，元素會變成手繪邊框，建議搭配 Short Stack 手寫字型。",
+  "description": "像用筆畫出來的輸入框、勾選框和按鈕，邊框線條不規則，字是手寫感字型。",
+  "keep": [
+    "邊框歪但不亂，仍然好讀",
+    "欄位對齊整齊"
+  ],
+  "previewKey": "doodleForm",
+  "promptTemplate": "你是資深前端工程師兼 UI 設計師。請幫我做一個「手繪框表單」（表單），用在［用在哪裡］，內容是［我的內容］。\n\n樣子：像用筆畫出來的輸入框、勾選框和按鈕，邊框線條不規則，字是手寫感字型。\n要注意：\n- 邊框歪但不亂，仍然好讀\n- 欄位對齊整齊\n\n這個元件參考的是 Chris McCormick 的「DoodleCSS」（https://github.com/chr15m/doodlecss）。請用自己的 HTML／CSS 寫，不要複製原始碼、圖片或文字。\n配色和字型照［我的網站風格］調整。做完後列出哪些地方是照參考做的、哪些是你自己決定的。",
+  "templateVariables": [
+    {
+      "key": "用在哪裡",
+      "description": "例如作品集首頁、部落格文章頁、設定頁"
+    },
+    {
+      "key": "我的內容",
+      "description": "這次要放進去的實際文字、圖片或資料"
+    },
+    {
+      "key": "我的網站風格",
+      "description": "例如沿用網站現有配色、或指定另一個喜歡的風格"
+    }
+  ],
+  "createdAt": "2026-12-24"
+}

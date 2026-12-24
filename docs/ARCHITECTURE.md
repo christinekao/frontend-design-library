@@ -7,7 +7,7 @@
 | 頁面 | 程式 | 資料來源 |
 |---|---|---|
 | `/` 風格收藏、元件展示板、變體實驗室 | `src/app/page.tsx`、`src/components/style001/` | `src/data/styles.ts`、`src/data/style001-variants.ts`、localStorage |
-| `/components/` 元件 Prompt | `src/app/components/page.tsx` | `src/data/components/COMP-*.json`、`src/data/component-rules.json` |
+| `/components/` 元件 Prompt | `src/app/components/page.tsx`、`src/components/component-previews/` | `src/data/components/COMP-*.json`、`src/data/component-sources.json`、`src/data/component-rules.json`、localStorage |
 | `/prompts/` 繪圖 Prompt | `src/app/prompts/page.tsx`、`src/components/illustrations/` | `src/data/illustration-prompts.ts`（DRAW-001～003 寫在裡面，004 起讀 `drawing-prompts/*.json`）、localStorage |
 | `/resources/` 設計資源 | `src/app/resources/page.tsx` | `src/data/resources/RES-*.json` |
 
@@ -26,7 +26,7 @@
 | 風格 | `src/data/styles.ts` 的 `StyleEntry`；精選 ID `STYLE-001` 起 |
 | 繪圖 Prompt | `src/data/illustration-prompts.ts` 的 `IllustrationPromptEntry`；精選 ID `DRAW-001` 起；`provenance` 記錄 Prompt 與圖片來源 |
 | 設計資源 | `src/app/resources/page.tsx` 的型別；ID `RES-001` 起 |
-| 元件 Prompt | `src/data/components/COMP-xxx.json`，格式是 `src/app/components/page.tsx` 的 `ComponentEntry`；ID `COMP-001` 起。`verifiedTraits` 只寫查過來源的特徵並記 `traitsCheckedAt`；`pickedComponents` 是擁有者挑的元件，沒挑就留空陣列；`promptTemplate` 的［變數］都要在 `templateVariables` 說明。複製時頁面會把 `component-rules.json` 的要求接在後面 |
+| 元件 Prompt | `src/data/components/COMP-xxx.json`，一個小元件一檔，格式是 `src/app/components/page.tsx` 的 `ComponentEntry`；ID `COMP-001` 起。`sourceId` 對到 `component-sources.json` 的範本（含授權），`basedOn` 寫在來源哪裡看到、哪些是推論；`previewKey` 對到 `ComponentPreview.tsx` 的預覽（本站自寫，不複製來源程式碼）；`status` 是 `candidate`（候選）或 `confirmed`，`liked` 只在擁有者說喜歡時改成 `true`。`promptTemplate` 的［變數］都要在 `templateVariables` 說明。複製時頁面會把 `component-rules.json` 的要求接在後面 |
 | 風格索引（給 AI） | `styles/index.json`；路徑從 repo 根目錄算起 |
 
 | localStorage key | 內容 |
@@ -34,6 +34,7 @@
 | `design-archive-local-v1` | 使用者新增的風格 |
 | `design-archive-reference-images-v1` | STYLE-001 的私人參考圖，最多 10 張 |
 | `design-archive-illustration-prompts-v1` | 使用者新增的 Prompt |
+| `design-archive-component-likes-v1` | 元件 Prompt 頁按愛心標的元件編號（只在這個瀏覽器） |
 
 ## 新增一筆
 
@@ -41,7 +42,7 @@
 |---|---|
 | 繪圖 Prompt | 新增 `drawing-prompts/DRAW-xxx.json`，在 `illustration-prompts.ts` 載入；圖片放 `public/assets/`，JSON 寫完整線上網址並填 `provenance` |
 | 設計資源 | 新增 `resources/RES-xxx.json`，在 `src/app/resources/page.tsx` 載入 |
-| 元件 Prompt | 新增 `components/COMP-xxx.json`，在 `src/app/components/page.tsx` 載入並放進 `components` |
+| 元件 Prompt | 新增 `components/COMP-xxx.json`，在 `src/app/components/page.tsx` 載入並放進 `components`；在 `ComponentPreview.tsx` 加預覽；來源不在 `component-sources.json` 就先加進去並寫授權 |
 | 風格 | 在 `styles.ts` 新增一筆；新增 `styles/STYLE-xxx/`，並登記到 `styles/index.json` |
 
 `npm test` 會檢查 ID、載入與使用、圖片、風格清單與索引路徑是否一致。

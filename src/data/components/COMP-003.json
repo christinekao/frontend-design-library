@@ -1,37 +1,31 @@
 {
   "id": "COMP-003",
-  "title": "Story",
-  "author": "HTML5 UP",
-  "sourceUrl": "https://html5up.net/story",
-  "kind": "template",
-  "kindLabel": "網站版型",
-  "ownerStatus": "liked-source",
-  "ownerStatusNote": "目前收藏的是這個來源的整體風格，具體要保留哪個元件還沒指定。",
-  "pickedComponents": [],
-  "verifiedTraits": [
-    "單頁網站，由可以複製、調整的模組組成，不是固定段落（官方介紹）",
-    "有 spotlight（大圖配文字的區塊）和 gallery（圖片集）兩種具名元件（官方介紹）"
+  "name": "大圖配文字區塊",
+  "type": "section",
+  "typeLabel": "區塊",
+  "sourceId": "story",
+  "status": "candidate",
+  "liked": false,
+  "basedOn": "官方 demo 的 spotlight：標題、短說明、Learn More 連結配一張圖；參考說明寫圖可以放左或右。",
+  "description": "一半大圖、一半文字的橫向區塊，文字側有標題、兩行說明和一個按鈕；圖片可以換邊。",
+  "keep": [
+    "圖片那一側滿版到邊",
+    "手機上改成圖在上、字在下"
   ],
-  "traitsCheckedAt": "2026-12-24",
-  "fitsFor": [
-    "產品介紹頁",
-    "活動或專案故事頁"
-  ],
-  "fitsForNote": "適合的情境是推論，未驗證。",
-  "license": "HTML5 UP 的授權條款這次沒有在官方頁面上查到，使用原始碼前要先確認。",
-  "promptTemplate": "你是資深前端工程師兼 UI 設計師。請參考「Story」（HTML5 UP，https://html5up.net/story）的設計語言，幫我做［元件或頁面］，內容是［我的內容］。\n\n參考來源已知的特徵：\n- 單頁網站，由可以複製、調整的模組組成，不是固定段落（官方介紹）\n- 有 spotlight（大圖配文字的區塊）和 gallery（圖片集）兩種具名元件（官方介紹）\n\n我想保留的特徵：［我想保留的特徵］\n\n請用自己的 HTML／CSS 重做，不要複製原始碼、圖片或文案。做完後列出哪些地方是照參考做的、哪些是你自己決定的。",
+  "previewKey": "spotlight",
+  "promptTemplate": "你是資深前端工程師兼 UI 設計師。請幫我做一個「大圖配文字區塊」（區塊），用在［用在哪裡］，內容是［我的內容］。\n\n樣子：一半大圖、一半文字的橫向區塊，文字側有標題、兩行說明和一個按鈕；圖片可以換邊。\n要注意：\n- 圖片那一側滿版到邊\n- 手機上改成圖在上、字在下\n\n這個元件參考的是 HTML5 UP 的「Story」（https://html5up.net/story）。請用自己的 HTML／CSS 寫，不要複製原始碼、圖片或文字。\n配色和字型照［我的網站風格］調整。做完後列出哪些地方是照參考做的、哪些是你自己決定的。",
   "templateVariables": [
     {
-      "key": "元件或頁面",
-      "description": "例如作品集首頁、價目表卡片、登入表單"
+      "key": "用在哪裡",
+      "description": "例如作品集首頁、部落格文章頁、設定頁"
     },
     {
       "key": "我的內容",
       "description": "這次要放進去的實際文字、圖片或資料"
     },
     {
-      "key": "我想保留的特徵",
-      "description": "從這個來源裡指定要保留的部分；沒填時 AI 只參考上面已知的特徵"
+      "key": "我的網站風格",
+      "description": "例如沿用網站現有配色、或指定另一個喜歡的風格"
     }
   ],
   "createdAt": "2026-12-24"

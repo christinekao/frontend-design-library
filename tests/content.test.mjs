@@ -50,16 +50,26 @@ test("網站、styles/index.json 與資料夾的風格一致，路徑都存在",
   }
 });
 
-test("元件 Prompt：欄位齊全，模板用到的變數都有說明，擁有者還沒挑的不會被填上", () => {
+test("元件 Prompt：欄位齊全、來源和預覽都對得上，模板用到的變數都有說明", () => {
   const dir = "src/data/components";
+  const { sources } = readJson("src/data/component-sources.json");
+  const sourceIds = new Set(sources.map((src) => src.id));
+  for (const src of sources) {
+    for (const key of ["title", "author", "url", "license", "licenseUrl"]) assert.ok(src[key], `來源 ${src.id} 缺 ${key}`);
+    assert.equal(typeof src.ownerLiked, "boolean", `來源 ${src.id} ownerLiked 要是 true/false`);
+  }
+  const previewSource = readFileSync("src/components/component-previews/ComponentPreview.tsx", "utf8");
+  const previews = new Set([...previewSource.match(/const PREVIEWS[^{]*\{([^}]*)\}/)[1].matchAll(/(\w+):/g)].map((m) => m[1]));
   for (const name of jsonFiles(dir)) {
     const entry = readJson(join(dir, name));
-    for (const key of ["title", "author", "sourceUrl", "kindLabel", "ownerStatusNote", "license", "promptTemplate", "traitsCheckedAt"]) {
+    for (const key of ["name", "type", "typeLabel", "basedOn", "description", "promptTemplate", "previewKey"]) {
       assert.ok(typeof entry[key] === "string" && entry[key].trim(), `${name} 缺 ${key}`);
     }
-    assert.ok(entry.sourceUrl.startsWith("https://"), `${name} 來源不是 https`);
-    assert.ok(Array.isArray(entry.verifiedTraits) && entry.verifiedTraits.length, `${name} 沒有已查證的特徵`);
-    assert.ok(Array.isArray(entry.pickedComponents), `${name} pickedComponents 要是陣列`);
+    assert.ok(sourceIds.has(entry.sourceId), `${name} 的來源 ${entry.sourceId} 不在 component-sources.json`);
+    assert.ok(previews.has(entry.previewKey), `${name} 的預覽 ${entry.previewKey} 不存在`);
+    assert.ok(["candidate", "confirmed"].includes(entry.status), `${name} status 只能是 candidate 或 confirmed`);
+    assert.equal(typeof entry.liked, "boolean", `${name} liked 要是 true/false`);
+    assert.ok(!entry.liked || entry.status === "confirmed", `${name} 標了喜歡就要改成 confirmed`);
     const used = [...entry.promptTemplate.matchAll(/［([^］]+)］/g)].map((m) => m[1]);
     const described = entry.templateVariables.map((v) => v.key);
     assert.deepEqual([...new Set(used)].sort(), [...described].sort(), `${name} 模板變數和說明不一致`);

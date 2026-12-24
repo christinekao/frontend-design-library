@@ -1,0 +1,79 @@
+{
+  "note": "學習用的網站範本和元件庫。ownerLiked=true 是擁有者說過喜歡的；false 是新找來學習的。checkedAt 那天查過官方頁面。",
+  "checkedAt": "2026-12-24",
+  "sources": [
+    {
+      "id": "phantom",
+      "title": "Phantom",
+      "author": "HTML5 UP",
+      "url": "https://html5up.net/phantom",
+      "demoUrl": "https://html5up.net/uploads/demos/phantom/",
+      "kind": "template",
+      "license": "CC BY 3.0（創用 CC 姓名標示 3.0）：可免費用在個人或商業專案、可修改，但要標示設計來自 HTML5 UP。",
+      "licenseUrl": "https://html5up.net/license",
+      "ownerLiked": true
+    },
+    {
+      "id": "dimension",
+      "title": "Dimension",
+      "author": "HTML5 UP",
+      "url": "https://html5up.net/dimension",
+      "kind": "template",
+      "license": "CC BY 3.0（創用 CC 姓名標示 3.0）：可免費用在個人或商業專案、可修改，但要標示設計來自 HTML5 UP。",
+      "licenseUrl": "https://html5up.net/license",
+      "ownerLiked": true
+    },
+    {
+      "id": "story",
+      "title": "Story",
+      "author": "HTML5 UP",
+      "url": "https://html5up.net/story",
+      "demoUrl": "https://html5up.net/uploads/demos/story/",
+      "kind": "template",
+      "license": "CC BY 3.0（創用 CC 姓名標示 3.0）：可免費用在個人或商業專案、可修改，但要標示設計來自 HTML5 UP。",
+      "licenseUrl": "https://html5up.net/license",
+      "ownerLiked": true
+    },
+    {
+      "id": "massively",
+      "title": "Massively",
+      "author": "HTML5 UP",
+      "url": "https://html5up.net/massively",
+      "demoUrl": "https://html5up.net/uploads/demos/massively/",
+      "kind": "template",
+      "license": "CC BY 3.0（創用 CC 姓名標示 3.0）：可免費用在個人或商業專案、可修改，但要標示設計來自 HTML5 UP。",
+      "licenseUrl": "https://html5up.net/license",
+      "ownerLiked": true
+    },
+    {
+      "id": "editorial",
+      "title": "Editorial",
+      "author": "HTML5 UP",
+      "url": "https://html5up.net/editorial",
+      "kind": "template",
+      "license": "CC BY 3.0（創用 CC 姓名標示 3.0）：可免費用在個人或商業專案、可修改，但要標示設計來自 HTML5 UP。",
+      "licenseUrl": "https://html5up.net/license",
+      "ownerLiked": false
+    },
+    {
+      "id": "neobrutalism",
+      "title": "Neobrutalism components",
+      "author": "neobrutalism.dev",
+      "url": "https://neobrutalism.dev/",
+      "kind": "library",
+      "license": "MIT（官方文件寫明）。",
+      "licenseUrl": "https://neobrutalism.dev/docs",
+      "ownerLiked": true
+    },
+    {
+      "id": "doodlecss",
+      "title": "DoodleCSS",
+      "author": "Chris McCormick",
+      "url": "https://github.com/chr15m/doodlecss",
+      "kind": "library",
+      "license": "MIT（官方 README 寫明）。",
+      "licenseUrl": "https://github.com/chr15m/doodlecss",
+      "ownerLiked": true
+    }
+  ]
+}

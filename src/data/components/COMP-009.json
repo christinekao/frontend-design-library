@@ -1,0 +1,32 @@
+{
+  "id": "COMP-009",
+  "name": "粗框按鈕",
+  "type": "button",
+  "typeLabel": "按鈕",
+  "sourceId": "neobrutalism",
+  "status": "candidate",
+  "liked": false,
+  "basedOn": "官方元件清單有 Button；官方文件說風格是粗獷主義、配色大膽。粗黑框和硬陰影是依這個風格推論，未查到官方數值。",
+  "description": "粗黑框、平面亮色、右下有一塊不模糊的黑色陰影的按鈕；按下去時按鈕往右下移，陰影消失。",
+  "keep": [
+    "邊框和陰影都是純黑、不模糊",
+    "按下時有明顯回饋"
+  ],
+  "previewKey": "brutalButton",
+  "promptTemplate": "你是資深前端工程師兼 UI 設計師。請幫我做一個「粗框按鈕」（按鈕），用在［用在哪裡］，內容是［我的內容］。\n\n樣子：粗黑框、平面亮色、右下有一塊不模糊的黑色陰影的按鈕；按下去時按鈕往右下移，陰影消失。\n要注意：\n- 邊框和陰影都是純黑、不模糊\n- 按下時有明顯回饋\n\n這個元件參考的是 neobrutalism.dev 的「Neobrutalism components」（https://neobrutalism.dev/）。請用自己的 HTML／CSS 寫，不要複製原始碼、圖片或文字。\n配色和字型照［我的網站風格］調整。做完後列出哪些地方是照參考做的、哪些是你自己決定的。",
+  "templateVariables": [
+    {
+      "key": "用在哪裡",
+      "description": "例如作品集首頁、部落格文章頁、設定頁"
+    },
+    {
+      "key": "我的內容",
+      "description": "這次要放進去的實際文字、圖片或資料"
+    },
+    {
+      "key": "我的網站風格",
+      "description": "例如沿用網站現有配色、或指定另一個喜歡的風格"
+    }
+  ],
+  "createdAt": "2026-12-24"
+}

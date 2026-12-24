@@ -1,37 +1,31 @@
 {
   "id": "COMP-006",
-  "title": "DoodleCSS",
-  "author": "Chris McCormick",
-  "sourceUrl": "https://github.com/chr15m/doodlecss",
-  "kind": "component-library",
-  "kindLabel": "元件庫",
-  "ownerStatus": "liked-source",
-  "ownerStatusNote": "目前收藏的是這個來源的整體風格，具體要保留哪個元件還沒指定。",
-  "pickedComponents": [],
-  "verifiedTraits": [
-    "手繪風格的 HTML／CSS 主題：在最外層加 doodle class，元素就變成手繪邊框（官方 README）",
-    "建議搭配 Short Stack 手寫字型（官方 README）"
+  "name": "文章列表卡",
+  "type": "card",
+  "typeLabel": "卡片",
+  "sourceId": "massively",
+  "status": "candidate",
+  "liked": false,
+  "basedOn": "官方 demo 的文章列表：每張卡有日期、標題、縮圖、摘要和 Full Story 連結。",
+  "description": "兩欄排列的文章卡，每張有日期、標題、一張縮圖、短摘要和一個連結。",
+  "keep": [
+    "兩欄卡片等高、對齊",
+    "縮圖統一比例"
   ],
-  "traitsCheckedAt": "2026-12-24",
-  "fitsFor": [
-    "輕鬆、手作感的小網站",
-    "教學或筆記頁"
-  ],
-  "fitsForNote": "適合的情境是推論，未驗證。",
-  "license": "MIT（官方 README）",
-  "promptTemplate": "你是資深前端工程師兼 UI 設計師。請參考「DoodleCSS」（Chris McCormick，https://github.com/chr15m/doodlecss）的設計語言，幫我做［元件或頁面］，內容是［我的內容］。\n\n參考來源已知的特徵：\n- 手繪風格的 HTML／CSS 主題：在最外層加 doodle class，元素就變成手繪邊框（官方 README）\n- 建議搭配 Short Stack 手寫字型（官方 README）\n\n我想保留的特徵：［我想保留的特徵］\n\n請用自己的 HTML／CSS 重做，不要複製原始碼、圖片或文案。做完後列出哪些地方是照參考做的、哪些是你自己決定的。",
+  "previewKey": "postcard",
+  "promptTemplate": "你是資深前端工程師兼 UI 設計師。請幫我做一個「文章列表卡」（卡片），用在［用在哪裡］，內容是［我的內容］。\n\n樣子：兩欄排列的文章卡，每張有日期、標題、一張縮圖、短摘要和一個連結。\n要注意：\n- 兩欄卡片等高、對齊\n- 縮圖統一比例\n\n這個元件參考的是 HTML5 UP 的「Massively」（https://html5up.net/massively）。請用自己的 HTML／CSS 寫，不要複製原始碼、圖片或文字。\n配色和字型照［我的網站風格］調整。做完後列出哪些地方是照參考做的、哪些是你自己決定的。",
   "templateVariables": [
     {
-      "key": "元件或頁面",
-      "description": "例如作品集首頁、價目表卡片、登入表單"
+      "key": "用在哪裡",
+      "description": "例如作品集首頁、部落格文章頁、設定頁"
     },
     {
       "key": "我的內容",
       "description": "這次要放進去的實際文字、圖片或資料"
     },
     {
-      "key": "我想保留的特徵",
-      "description": "從這個來源裡指定要保留的部分；沒填時 AI 只參考上面已知的特徵"
+      "key": "我的網站風格",
+      "description": "例如沿用網站現有配色、或指定另一個喜歡的風格"
     }
   ],
   "createdAt": "2026-12-24"
