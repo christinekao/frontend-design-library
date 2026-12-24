@@ -26,7 +26,7 @@
 | 風格 | `src/data/styles.ts` 的 `StyleEntry`；精選 ID `STYLE-001` 起 |
 | 繪圖 Prompt | `src/data/illustration-prompts.ts` 的 `IllustrationPromptEntry`；精選 ID `DRAW-001` 起；`provenance` 記錄 Prompt 與圖片來源 |
 | 設計資源 | `src/app/resources/page.tsx` 的型別；ID `RES-001` 起 |
-| 元件 Prompt | `src/data/components/COMP-xxx.json`，一個小元件一檔，格式是 `src/app/components/page.tsx` 的 `ComponentEntry`；ID `COMP-001` 起。`sourceId` 對到 `component-sources.json` 的範本（含授權），`basedOn` 寫在來源哪裡看到、哪些是推論；`previewKey` 對到 `ComponentPreview.tsx` 的預覽（本站自寫，不複製來源程式碼）；`status` 是 `candidate`（候選）或 `confirmed`，`liked` 只在擁有者說喜歡時改成 `true`。`promptTemplate` 的［變數］都要在 `templateVariables` 說明。複製時頁面會把 `component-rules.json` 的要求接在後面 |
+| 元件 Prompt | `src/data/components/COMP-xxx.json`，一個小元件一檔，格式是 `src/app/components/page.tsx` 的 `ComponentEntry`；ID `COMP-001` 起。`sourceId` 對到 `component-sources.json` 的範本（含授權），`basedOn` 寫在來源哪裡看到、哪些是推論；`previewKey` 對到 `ComponentPreview.tsx` 的預覽（本站自寫，不複製來源程式碼）；`status` 是 `candidate`（候選）或 `confirmed`（已收錄），`liked` 只在擁有者說喜歡時改成 `true`；`useWhen` 寫適合用在哪裡。來源的 `attribution` 是照著做時要放的署名，CC BY 的來源還要有 `licenseDeedUrl`。`promptTemplate` 的［變數］都要在 `templateVariables` 說明。複製時頁面會把 `component-rules.json` 的要求接在後面 |
 | 風格索引（給 AI） | `styles/index.json`；路徑從 repo 根目錄算起 |
 
 | localStorage key | 內容 |

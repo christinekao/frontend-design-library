@@ -55,7 +55,11 @@ test("元件 Prompt：欄位齊全、來源和預覽都對得上，模板用到�
   const { sources } = readJson("src/data/component-sources.json");
   const sourceIds = new Set(sources.map((src) => src.id));
   for (const src of sources) {
-    for (const key of ["title", "author", "url", "license", "licenseUrl"]) assert.ok(src[key], `來源 ${src.id} 缺 ${key}`);
+    for (const key of ["title", "author", "url", "license", "licenseUrl", "attribution"]) assert.ok(src[key], `來源 ${src.id} 缺 ${key}`);
+    if (src.license.startsWith("CC BY")) {
+      assert.ok(src.attribution.includes(src.author) && src.attribution.includes("CC BY"), `來源 ${src.id} 是 CC BY，署名要寫作者和授權`);
+      assert.ok(src.licenseDeedUrl, `來源 ${src.id} 是 CC BY，要附授權條款連結`);
+    }
     assert.equal(typeof src.ownerLiked, "boolean", `來源 ${src.id} ownerLiked 要是 true/false`);
   }
   const previewSource = readFileSync("src/components/component-previews/ComponentPreview.tsx", "utf8");
@@ -66,6 +70,9 @@ test("元件 Prompt：欄位齊全、來源和預覽都對得上，模板用到�
       assert.ok(typeof entry[key] === "string" && entry[key].trim(), `${name} 缺 ${key}`);
     }
     assert.ok(sourceIds.has(entry.sourceId), `${name} 的來源 ${entry.sourceId} 不在 component-sources.json`);
+    assert.ok(Array.isArray(entry.useWhen) && entry.useWhen.length > 0, `${name} 要寫 useWhen（適合用在哪裡）`);
+    const src = sources.find((s) => s.id === entry.sourceId);
+    if (src.license.startsWith("CC BY")) assert.ok(entry.promptTemplate.includes("CC BY"), `${name} 的來源是 CC BY，Prompt 要提醒署名`);
     assert.ok(previews.has(entry.previewKey), `${name} 的預覽 ${entry.previewKey} 不存在`);
     assert.ok(["candidate", "confirmed"].includes(entry.status), `${name} status 只能是 candidate 或 confirmed`);
     assert.equal(typeof entry.liked, "boolean", `${name} liked 要是 true/false`);

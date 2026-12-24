@@ -32,12 +32,14 @@ type ComponentEntry = {
   basedOn: string;
   description: string;
   keep: string[];
+  useWhen: string[];
   previewKey: string;
   promptTemplate: string;
   templateVariables: { key: string; description: string }[];
   createdAt: string;
+  updatedAt?: string;
 };
-type Source = { id: string; title: string; author: string; url: string; demoUrl?: string; kind: string; license: string; licenseUrl: string; ownerLiked: boolean };
+type Source = { id: string; title: string; author: string; url: string; demoUrl?: string; kind: string; license: string; licenseUrl: string; licenseDeedUrl?: string; attribution: string; ownerLiked: boolean };
 
 const components: ComponentEntry[] = [comp001, comp002, comp003, comp004, comp005, comp006, comp007, comp008, comp009, comp010, comp011];
 const sources: Source[] = componentSources.sources;
@@ -107,9 +109,10 @@ export default function ComponentPromptsPage() {
         {visible.map(entry => { const src = sourceOf(entry.sourceId); const liked = isLiked(entry); return <article key={entry.id} id={entry.id} className="cmp-card">
           <ComponentPreview previewKey={entry.previewKey}/>
           <div className="cmp-card-body">
-            <div className="res-item-kicker"><span>{entry.id} · {entry.typeLabel}</span><span>{entry.status === "candidate" ? "候選" : "已確認"}</span></div>
+            <div className="res-item-kicker"><span>{entry.id} · {entry.typeLabel}</span><span>{entry.status === "candidate" ? "候選" : "已收錄"}</span></div>
             <div className="cmp-card-title"><h2>{entry.name}</h2><button type="button" className={`cmp-like ${liked ? "is-liked" : ""}`} aria-pressed={liked} aria-label={liked ? "取消喜歡" : "標記喜歡"} onClick={() => toggleLike(entry.id)} disabled={entry.liked}><Heart size={17}/></button></div>
             <p className="cmp-desc">{entry.description}</p>
+            <p className="cmp-use"><strong>適合</strong>{entry.useWhen.join("、")}</p>
             {src && <p className="cmp-source">來自 <a href={src.demoUrl || src.url} target="_blank" rel="noopener noreferrer">{src.author}・{src.title} <ArrowUpRight size={12}/></a></p>}
             <p className="cmp-basis">{entry.basedOn}</p>
             <details className="cmp-prompt">
@@ -124,11 +127,11 @@ export default function ComponentPromptsPage() {
       </section>
       <section className="cmp-sources" aria-label="學習用的網站範本">
         <h2>學習用的網站範本</h2>
-        <p>元件是從這些範本拆出來的。預覽和 Prompt 都是本站自己寫的，沒有複製它們的原始碼或圖片。</p>
-        <ul>{sources.map(s => <li key={s.id}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.author}・{s.title} <ArrowUpRight size={12}/></a><span>{s.ownerLiked ? "你說過喜歡" : "新找來學習"}</span><small><ShieldCheck size={12}/> {s.license}</small></li>)}</ul>
+        <p>元件是從這些範本拆出來的。預覽和 Prompt 都是本站自己寫的，沒有複製它們的原始碼或圖片。照著做出成品時，記得放上下面的署名（HTML5 UP 的範本是 CC BY 3.0，一定要署名）。</p>
+        <ul>{sources.map(s => <li key={s.id}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.author}・{s.title} <ArrowUpRight size={12}/></a><span>{s.ownerLiked ? "你說過喜歡" : "新找來學習"}</span><small><ShieldCheck size={12}/> {s.license} <a href={s.licenseUrl} target="_blank" rel="noopener noreferrer">授權頁</a>{s.licenseDeedUrl && <> · <a href={s.licenseDeedUrl} target="_blank" rel="noopener noreferrer">CC BY 3.0 條款</a></>}</small><small className="cmp-attribution">署名：{s.attribution}</small></li>)}</ul>
         <small className="cmp-checked">授權和描述在 {componentSources.checkedAt} 查過官方頁面。</small>
       </section>
-      <footer>DESIGN ARCHIVE <span>COMPONENT PROMPTS / 小元件與 Prompt 模板 · GitHub JSON</span><span>2026</span></footer>
+      <footer>DESIGN ARCHIVE <span>COMPONENT PROMPTS / 小元件與 Prompt 模板 · GitHub JSON · 部分元件設計參考 <a href="https://html5up.net" target="_blank" rel="noopener noreferrer">HTML5 UP</a>（CC BY 3.0）</span><span>2026</span></footer>
     </main>
   </div>;
 }

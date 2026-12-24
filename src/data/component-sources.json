@@ -1,5 +1,5 @@
 {
-  "note": "學習用的網站範本和元件庫。ownerLiked=true 是擁有者說過喜歡的；false 是新找來學習的。checkedAt 那天查過官方頁面。",
+  "note": "學習用的網站範本和元件庫。ownerLiked=true 是擁有者說過喜歡的；false 是新找來學習的。checkedAt 那天查過官方頁面。attribution 是照著做時要放的署名。",
   "checkedAt": "2026-12-24",
   "sources": [
     {
@@ -11,7 +11,9 @@
       "kind": "template",
       "license": "CC BY 3.0（創用 CC 姓名標示 3.0）：可免費用在個人或商業專案、可修改，但要標示設計來自 HTML5 UP。",
       "licenseUrl": "https://html5up.net/license",
-      "ownerLiked": true
+      "ownerLiked": true,
+      "attribution": "Design: HTML5 UP（html5up.net）的「Phantom」範本 · CC BY 3.0。本站的預覽和 Prompt 是參考它自己寫的，沒有使用它的原始碼或圖片。",
+      "licenseDeedUrl": "https://creativecommons.org/licenses/by/3.0/"
     },
     {
       "id": "dimension",
@@ -21,7 +23,9 @@
       "kind": "template",
       "license": "CC BY 3.0（創用 CC 姓名標示 3.0）：可免費用在個人或商業專案、可修改，但要標示設計來自 HTML5 UP。",
       "licenseUrl": "https://html5up.net/license",
-      "ownerLiked": true
+      "ownerLiked": true,
+      "attribution": "Design: HTML5 UP（html5up.net）的「Dimension」範本 · CC BY 3.0。本站的預覽和 Prompt 是參考它自己寫的，沒有使用它的原始碼或圖片。",
+      "licenseDeedUrl": "https://creativecommons.org/licenses/by/3.0/"
     },
     {
       "id": "story",
@@ -32,7 +36,9 @@
       "kind": "template",
       "license": "CC BY 3.0（創用 CC 姓名標示 3.0）：可免費用在個人或商業專案、可修改，但要標示設計來自 HTML5 UP。",
       "licenseUrl": "https://html5up.net/license",
-      "ownerLiked": true
+      "ownerLiked": true,
+      "attribution": "Design: HTML5 UP（html5up.net）的「Story」範本 · CC BY 3.0。本站的預覽和 Prompt 是參考它自己寫的，沒有使用它的原始碼或圖片。",
+      "licenseDeedUrl": "https://creativecommons.org/licenses/by/3.0/"
     },
     {
       "id": "massively",
@@ -43,7 +49,9 @@
       "kind": "template",
       "license": "CC BY 3.0（創用 CC 姓名標示 3.0）：可免費用在個人或商業專案、可修改，但要標示設計來自 HTML5 UP。",
       "licenseUrl": "https://html5up.net/license",
-      "ownerLiked": true
+      "ownerLiked": true,
+      "attribution": "Design: HTML5 UP（html5up.net）的「Massively」範本 · CC BY 3.0。本站的預覽和 Prompt 是參考它自己寫的，沒有使用它的原始碼或圖片。",
+      "licenseDeedUrl": "https://creativecommons.org/licenses/by/3.0/"
     },
     {
       "id": "editorial",
@@ -53,7 +61,9 @@
       "kind": "template",
       "license": "CC BY 3.0（創用 CC 姓名標示 3.0）：可免費用在個人或商業專案、可修改，但要標示設計來自 HTML5 UP。",
       "licenseUrl": "https://html5up.net/license",
-      "ownerLiked": false
+      "ownerLiked": false,
+      "attribution": "Design: HTML5 UP（html5up.net）的「Editorial」範本 · CC BY 3.0。本站的預覽和 Prompt 是參考它自己寫的，沒有使用它的原始碼或圖片。",
+      "licenseDeedUrl": "https://creativecommons.org/licenses/by/3.0/"
     },
     {
       "id": "neobrutalism",
@@ -61,9 +71,10 @@
       "author": "neobrutalism.dev",
       "url": "https://neobrutalism.dev/",
       "kind": "library",
-      "license": "MIT（官方文件寫明）。",
+      "license": "MIT（官方網站頁尾寫明）。",
       "licenseUrl": "https://neobrutalism.dev/docs",
-      "ownerLiked": true
+      "ownerLiked": true,
+      "attribution": "參考 neobrutalism.dev 的元件（MIT）。本站沒有使用它的程式碼；如果直接用它的程式碼，要保留 MIT 授權聲明。"
     },
     {
       "id": "doodlecss",
@@ -71,9 +82,10 @@
       "author": "Chris McCormick",
       "url": "https://github.com/chr15m/doodlecss",
       "kind": "library",
-      "license": "MIT（官方 README 寫明）。",
-      "licenseUrl": "https://github.com/chr15m/doodlecss",
-      "ownerLiked": true
+      "license": "MIT（官方 repo 的 LICENSE 檔寫明，Copyright (c) 2021 Chris McCormick）。",
+      "licenseUrl": "https://github.com/chr15m/doodlecss/blob/master/LICENSE",
+      "ownerLiked": true,
+      "attribution": "參考 Chris McCormick 的 DoodleCSS（MIT）。本站沒有使用它的程式碼；如果直接引用 doodle.css，要保留 MIT 授權聲明。"
     }
   ]
 }

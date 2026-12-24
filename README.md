@@ -40,5 +40,7 @@ npm run dev
 | DRAW-006 的 Prompt | 原文含署名「prompt by @p2nda」，原樣保留；作者身分未驗證 |
 | STYLE-001 的分析 | 整理自第三方作品的截圖，著作權屬原作者。本 repo 不收錄原始截圖；來源網址是從截圖辨識出來的，未驗證，也不代表原作者授權或背書 |
 | 元件與示意插畫 | 本專案用 HTML、CSS、SVG 重新繪製 |
+| 元件 Prompt 頁的 COMP-001～008 | 設計參考 [HTML5 UP](https://html5up.net) 的 Phantom、Dimension、Story、Massively、Editorial 範本，以 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) 授權；預覽是本專案自己寫的，沒有使用範本的原始碼或圖片 |
+| 元件 Prompt 頁的 COMP-009～011 | 參考 [neobrutalism.dev](https://neobrutalism.dev/) 與 [DoodleCSS](https://github.com/chr15m/doodlecss)（皆為 MIT）；沒有使用它們的程式碼 |
 
 本 repo 沒有附授權條款；要重用內容請先詢問。

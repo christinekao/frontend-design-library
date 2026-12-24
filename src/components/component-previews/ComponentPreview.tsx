@@ -38,7 +38,7 @@ function Featured() {
 }
 
 function PostCard() {
-  return <div className="cmpv-posts">{[2, 4].map((n, i) => <article key={n}><small>12 月 {20 + i} 日</small><b>文章標題 {i + 1}</b><span className={PHOTO[n]}/><p>短摘要，最多兩行。</p><span className="cmpv-link">閱讀全文 →</span></article>)}</div>;
+  return <div className="cmpv-posts">{[2, 4].map((n, i) => <article key={n}><small>12 月 {20 + i} 日</small><b>文章標題 {i + 1}</b><span className={PHOTO[n]}/><p>短摘要，最多兩行。</p><span className="cmpv-btn-line">閱讀全文</span></article>)}</div>;
 }
 
 function Pagination() {
@@ -50,7 +50,7 @@ function Sidebar() {
   const [open, setOpen] = useState(true);
   const [group, setGroup] = useState("作品");
   return <div className={`cmpv-side ${open ? "" : "is-closed"}`}>
-    <aside><input aria-label="搜尋" placeholder="搜尋"/>{["作品", "文章"].map(g => <div key={g}><button type="button" onClick={() => setGroup(group === g ? "" : g)}>{g}<i className={group === g ? "is-open" : ""}>›</i></button>{group === g && <ul><li>第一項</li><li>第二項</li></ul>}</div>)}</aside>
+    <aside><input aria-label="搜尋" placeholder="搜尋"/><strong className="cmpv-side-title">選單</strong>{["作品", "文章"].map(g => <div key={g}><button type="button" onClick={() => setGroup(group === g ? "" : g)}>{g}<i className={group === g ? "is-open" : ""}>›</i></button>{group === g && <ul><li>第一項</li><li>第二項</li></ul>}</div>)}</aside>
     <div className="cmpv-side-main"><button type="button" onClick={() => setOpen(o => !o)}>{open ? "收起側欄" : "打開側欄"}</button><p>內容區</p></div>
   </div>;
 }
