@@ -21,7 +21,7 @@
 | 要找 | 位置 |
 |---|---|
 | 三個頁面 | `src/app/page.tsx`（風格收藏）、`src/app/prompts/`、`src/app/resources/` |
-| 網站顯示的資料 | `src/data/`：`styles.ts`、`illustration-prompts.ts`、`drawing-prompts/DRAW-*.json`、`resources/RES-*.json` |
+| 網站顯示的資料 | `src/data/` 的 JSON：`style-entries/STYLE-*.json`、`drawing-prompts/DRAW-*.json`、`resources/RES-*.json`；型別和載入在 `styles.ts`、`illustration-prompts.ts` |
 | 給 AI 工具讀的風格說明 | `styles/`：從 `styles/index.json` 找風格，用法見 `styles/choose-style.md` |
 | 網站圖片 | `public/assets/`，來源說明在 `README.md` |
 | 架構、資料格式、怎麼新增一筆 | `docs/ARCHITECTURE.md` |
