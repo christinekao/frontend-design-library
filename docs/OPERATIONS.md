@@ -24,7 +24,7 @@ npm run dev
 
 ### 上線後確認
 
-部署 workflow 的最後一步會確認三個頁面都回應 200。再用瀏覽器打開三個頁面，確認內容與圖片正常。
+部署 workflow 的最後一步會確認四個頁面都回應 200。再用瀏覽器打開四個頁面，確認內容與圖片正常。
 
 ```bash
 gh run list --workflow deploy-pages.yml --branch main --limit 1

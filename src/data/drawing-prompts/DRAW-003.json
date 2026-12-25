@@ -1,0 +1,21 @@
+{
+  "id": "DRAW-003",
+  "title": "柔和等角 3D · 創作者工作桌",
+  "description": "以等角視角、柔霧材質與柔和光影呈現微縮空間。",
+  "prompt": "Illustrate an original miniature creator's workspace in a gentle isometric 3D toy-diorama style. A pale mint desk with a small monitor, pink notebook, turquoise headphones, cream desk lamp and a tiny leafy plant. Clean 30-degree isometric perspective, softened geometric edges, clay-like matte surfaces, warm neutral ambient lighting, calm pastel tones, soft contact shadows, generous negative space, no labels, no branding, square 1:1 composition.",
+  "negativePrompt": "Hyperrealistic interiors, cyberpunk neon, glossy chrome, harsh reflections, clutter, logos, text, people.",
+  "tags": [
+    "Isometric",
+    "Soft 3D",
+    "Clay",
+    "Pastel"
+  ],
+  "model": "模型不限（提示詞範例）",
+  "aspectRatio": "1:1",
+  "notes": "SVG 模擬等角造型供辨識畫風；實際 3D 成品需另用繪圖模型產生。",
+  "imageDataUrl": "",
+  "preview": "isometric-desk",
+  "sourceUrl": "",
+  "createdAt": "2026-10-24",
+  "origin": "example"
+}

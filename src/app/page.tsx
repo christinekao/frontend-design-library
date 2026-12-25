@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Archive, ArrowLeft, ArrowRight, BookImage, Check, ClipboardCopy, Download, ExternalLink, Layers3, Palette, SwatchBook, Plus, Search, Trash2, Upload, X, Sparkles } from "lucide-react";
+import { Archive, ArrowLeft, ArrowRight, Blocks, BookImage, Check, ClipboardCopy, Download, ExternalLink, Layers3, Palette, SwatchBook, Plus, Search, Trash2, Upload, X, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { curatedStyles, getStylePrompt, type StyleEntry } from "@/data/styles";
 import { nextPersonalId, withPersonalIds } from "@/data/personal-ids";
@@ -125,6 +125,7 @@ export default function Home() {
         <button className={`side-link ${tab==="components"?"current":""}`} onClick={()=>{setTab("components");goBack();}}><Layers3 size={18}/> 元件索引</button>
         <button className={`side-link ${tab==="variation"?"current":""}`} onClick={()=>{setTab("variation");goBack();}}><Sparkles size={18}/> AI 變體工作室</button>
         <button className={`side-link ${tab==="palettes"?"current":""}`} onClick={()=>{setTab("palettes");goBack();}}><Palette size={18}/> 配色資料</button>
+        <Link className="side-link" href="/components/"><Blocks size={18}/> 元件 Prompt</Link>
         <Link className="side-link" href="/prompts/"><BookImage size={18}/> AI 繪圖 Prompt</Link>
         <Link className="side-link" href="/resources/"><SwatchBook size={18}/> 設計資源</Link>
       </div>
@@ -137,6 +138,7 @@ export default function Home() {
         <button className={tab==="components"?"active":""} onClick={()=>{setTab("components");goBack();}}>元件索引</button>
         <button className={tab==="variation"?"active":""} onClick={()=>{setTab("variation");goBack();}}>AI 變體</button>
         <button className={tab==="palettes"?"active":""} onClick={()=>{setTab("palettes");goBack();}}>配色資料</button>
+        <Link className="mobile-prompt-link" href="/components/">元件 Prompt</Link>
         <Link className="mobile-prompt-link" href="/prompts/">繪圖 Prompt</Link>
         <Link className="mobile-prompt-link" href="/resources/">設計資源</Link>
       </nav>

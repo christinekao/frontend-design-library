@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, Archive, BookImage, Check, ExternalLink, Search, ShieldCheck, Sparkles, SwatchBook } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Archive, Blocks, BookImage, Check, ExternalLink, Search, ShieldCheck, Sparkles, SwatchBook } from "lucide-react";
 import bannerLibrary from "@/data/resources/RES-001.json";
 import putTool from "@/data/resources/RES-002.json";
 import impeccable from "@/data/resources/RES-003.json";
@@ -100,6 +100,7 @@ export default function DesignResourcesPage() {
       <div className="sidebar-group">
         <span className="sidebar-label">YOUR LIBRARY</span>
         <Link className="side-link" href="/"><Archive size={18}/> 前端風格收藏</Link>
+        <Link className="side-link" href="/components/"><Blocks size={18}/> 元件 Prompt</Link>
         <Link className="side-link" href="/prompts/"><BookImage size={18}/> AI 繪圖 Prompt</Link>
         <Link className="side-link current" href="/resources/" aria-current="page"><SwatchBook size={18}/> 設計資源 <span className="side-count">{resources.length}</span></Link>
       </div>

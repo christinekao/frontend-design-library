@@ -2,8 +2,8 @@
 
 ## 意圖
 
-- 目的：收藏前端視覺風格、繪圖 Prompt 與設計資源，把參考作品拆成可重用的設計語言，再用新內容重新設計。
-- Done：`scripts/check --full` 通過；線上三個頁面（`/`、`/prompts/`、`/resources/`）內容正常。
+- 目的：收藏前端視覺風格、從網站範本拆出來的小元件（按鈕、卡片、導覽、表單）與它們的 Prompt 模板、繪圖 Prompt 與設計資源，把參考作品拆成可重用的設計語言，再用新內容重新設計；指著一個元件說「照這個做」就能溝通。
+- Done：`scripts/check --full` 通過；線上四個頁面（`/`、`/components/`、`/prompts/`、`/resources/`）內容正常。
 - 不做：帳號、資料庫、跨裝置同步、在網站內呼叫 AI API；不收錄第三方原始截圖。
 
 ## 驗收指令
@@ -20,8 +20,9 @@
 
 | 要找 | 位置 |
 |---|---|
-| 三個頁面 | `src/app/page.tsx`（風格收藏）、`src/app/prompts/`、`src/app/resources/` |
-| 網站顯示的資料 | `src/data/`：`styles.ts`、`illustration-prompts.ts`、`drawing-prompts/DRAW-*.json`、`resources/RES-*.json` |
+| 四個頁面 | `src/app/page.tsx`（風格收藏）、`src/app/components/`（元件 Prompt）、`src/app/prompts/`、`src/app/resources/` |
+| 網站顯示的資料 | `src/data/` 的 JSON：`style-entries/STYLE-*.json`、`drawing-prompts/DRAW-*.json`、`resources/RES-*.json`、`components/COMP-*.json`；型別和載入在 `styles.ts`、`illustration-prompts.ts`、`src/app/components/page.tsx` |
+| 小元件與 Prompt 模板 | `src/data/components/COMP-*.json`（一個元件一檔）、學習用範本與授權 `src/data/component-sources.json`、每次都要守的要求 `src/data/component-rules.json`、預覽 `src/components/component-previews/`；`liked` 只在擁有者親口說喜歡時改成 `true`（同時把 `status` 改成 `confirmed`），不要替擁有者挑 |
 | 給 AI 工具讀的風格說明 | `styles/`：從 `styles/index.json` 找風格，用法見 `styles/choose-style.md` |
 | 網站圖片 | `public/assets/`，來源說明在 `README.md` |
 | 架構、資料格式、怎麼新增一筆 | `docs/ARCHITECTURE.md` |
