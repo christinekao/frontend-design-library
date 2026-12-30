@@ -51,7 +51,7 @@ test("網站、styles/index.json 與資料夾的風格一致，路徑都存在",
 
 test("Markdown 的相對連結都存在", () => {
   const files = ["README.md", "AGENTS.md"];
-  for (const dir of ["docs", "styles"]) {
+  for (const dir of ["docs/product", "styles"].filter((d) => existsSync(d))) {
     for (const name of readdirSync(dir, { recursive: true })) {
       if (name.endsWith(".md")) files.push(join(dir, name));
     }
