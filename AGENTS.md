@@ -24,8 +24,8 @@
 | 網站顯示的資料 | `src/data/`：`styles.ts`、`illustration-prompts.ts`、`drawing-prompts/DRAW-*.json`、`resources/RES-*.json` |
 | 給 AI 工具讀的風格說明 | `styles/`：從 `styles/index.json` 找風格，用法見 `styles/choose-style.md` |
 | 網站圖片 | `public/assets/`，來源說明在 `README.md` |
-| 架構、資料格式、怎麼新增一筆 | `docs/ARCHITECTURE.md` |
-| 啟動、部署、回滾、故障排除 | `docs/OPERATIONS.md` |
+| 架構、資料格式、怎麼新增一筆 | `docs/dev/ARCHITECTURE.md` |
+| 啟動、部署、回滾、故障排除 | `docs/dev/OPERATIONS.md` |
 | 這次和上次在做什麼、現況 | `DEVNOTE.md` |
 | 決策與待決策 | `DECISIONS.md` |
 | bug | `BUGS.md`（出現第一個才建） |
