@@ -23,7 +23,7 @@ npm ci
 npm run dev
 ```
 
-部署與故障排除見 [docs/dev/OPERATIONS.md](docs/dev/OPERATIONS.md)，架構與資料格式見 [docs/dev/ARCHITECTURE.md](docs/dev/ARCHITECTURE.md)。
+部署、故障排除、架構與資料格式的文件在 `docs/dev/`，只留在維護者本機，不在這個公開 repo。
 
 ## 給 AI 工具使用
 
