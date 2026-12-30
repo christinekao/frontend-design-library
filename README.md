@@ -23,7 +23,7 @@ npm ci
 npm run dev
 ```
 
-部署與故障排除見 [docs/OPERATIONS.md](docs/OPERATIONS.md)，架構與資料格式見 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
+部署與故障排除見 [docs/dev/OPERATIONS.md](docs/dev/OPERATIONS.md)，架構與資料格式見 [docs/dev/ARCHITECTURE.md](docs/dev/ARCHITECTURE.md)。
 
 ## 給 AI 工具使用
 

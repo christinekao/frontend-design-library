@@ -55,6 +55,8 @@ storage_state.json
 /DECISIONS.md
 /BUGS.md
 /docs/plans/
+/docs/tasks/
+/docs/showcase/INTERVIEW_STORIES.md
 
 # Next.js 自動產生（next dev／build／typegen）
 next-env.d.ts
