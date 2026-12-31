@@ -17,6 +17,6 @@ run npm test
 
 if [ "${1:-}" = "--full" ]; then
   run env DEPLOY_GITHUB_PAGES=true npm run build
-  for page in index prompts/index resources/index; do run test -s "out/$page.html"; done
+  for page in index components/index prompts/index resources/index; do run test -s "out/$page.html"; done
 fi
 echo "scripts/check：$n 項通過"

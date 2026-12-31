@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, BookImage, Check, Clipboard, Download, FilePlus2, ImagePlus, Layers3, SwatchBook, Pencil, Search, Trash2, Upload, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Blocks, BookImage, Check, Clipboard, Download, FilePlus2, ImagePlus, Layers3, SwatchBook, Pencil, Search, Trash2, Upload, X } from "lucide-react";
 import { ILLUSTRATION_EXAMPLES, type IllustrationPromptEntry } from "@/data/illustration-prompts";
 import { nextPersonalId, toPersonalId, withPersonalIds } from "@/data/personal-ids";
 import { IllustrationPreview } from "@/components/illustrations/IllustrationPreview";
@@ -105,7 +105,7 @@ export default function IllustrationPromptPage() {
   return <div className="app-shell ill-shell">
     <aside className="sidebar">
       <Link className="brand" href="/" aria-label="回 Design Archive 首頁"><span className="brand-logo">D<span>.</span></span><span>DESIGN<br/>ARCHIVE</span></Link>
-      <div className="sidebar-group"><span className="sidebar-label">YOUR LIBRARY</span><Link href="/" className="side-link"><Layers3 size={18}/> 前端設計收藏</Link><Link href="/prompts/" className="side-link current" aria-current="page"><BookImage size={18}/> 繪圖 Prompt <span className="side-count">{personal.length}</span></Link><Link href="/resources/" className="side-link"><SwatchBook size={18}/> 設計資源</Link></div>
+      <div className="sidebar-group"><span className="sidebar-label">YOUR LIBRARY</span><Link href="/" className="side-link"><Layers3 size={18}/> 前端設計收藏</Link><Link href="/components/" className="side-link"><Blocks size={18}/> 元件 Prompt</Link><Link href="/prompts/" className="side-link current" aria-current="page"><BookImage size={18}/> 繪圖 Prompt <span className="side-count">{personal.length}</span></Link><Link href="/resources/" className="side-link"><SwatchBook size={18}/> 設計資源</Link></div>
       
     </aside>
     <main className="main-content ill-content">
@@ -125,7 +125,7 @@ export default function IllustrationPromptPage() {
           </div>
           <div className="ill-sheet" style={{marginTop:17}}><span className="section-kicker">VISUAL STYLE / 畫風索引</span><h2>畫風標籤</h2><div className="ill-tags">{current.tags.map(tag=><span key={tag}>{tag}</span>)}</div><div className="ill-keyline"/><div className="ill-props"><div><b>生成模型</b>{current.model||"未指定"}</div><div><b>畫面比例</b>{current.aspectRatio}</div></div>{current.sourceUrl&&<p>參考連結：<a href={current.sourceUrl} target="_blank" rel="noopener noreferrer">{current.sourceUrl}</a></p>}</div>
         </div><div>
-          {(current.id==="DRAW-004" || current.id==="DRAW-005" || current.id==="DRAW-006")&&<div className="ill-alert" style={{marginBottom:17,display:"flex",gap:12,alignItems:"center",justifyContent:"space-between",flexWrap:"wrap"}}>
+          {current.origin==="example"&&<div className="ill-alert" style={{marginBottom:17,display:"flex",gap:12,alignItems:"center",justifyContent:"space-between",flexWrap:"wrap"}}>
             <span>原始 Prompt 已版本化保存在 GitHub JSON，網站會從同一份資料讀取。</span>
             <a className="ill-btn" href={`https://github.com/christinekao/frontend-design-library/blob/main/src/data/drawing-prompts/${current.id}.json`} target="_blank" rel="noreferrer noopener">查看 JSON 原始資料 ↗</a>
           </div>}

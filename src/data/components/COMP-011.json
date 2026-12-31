@@ -1,0 +1,43 @@
+{
+  "id": "COMP-011",
+  "name": "手繪框表單",
+  "type": "form",
+  "typeLabel": "表單",
+  "sourceId": "doodlecss",
+  "status": "confirmed",
+  "liked": false,
+  "basedOn": "2026-12-24 看過官方 README：在最外層加 doodle class，裡面的 HTML 元素會變成手繪邊框，建議搭配 Short Stack 手寫字型；也可以用 doodle-border 幫任何區塊加手繪框。授權 MIT（LICENSE 檔）。",
+  "description": "像用筆畫出來的輸入框、勾選框和按鈕，邊框線條微微不規則，字用手寫感字型。",
+  "keep": [
+    "邊框歪但不亂，仍然好讀",
+    "欄位對齊整齊",
+    "手寫字只用在表單，不要整站都用"
+  ],
+  "useWhen": [
+    "輕鬆風格的聯絡表單",
+    "活動報名、意見回饋",
+    "兒童或手作相關網站"
+  ],
+  "previewKey": "doodleForm",
+  "promptTemplate": "你是資深前端工程師兼 UI 設計師。請幫我做一個「手繪框表單」（表單），放在［放在哪裡］。\n\n要放的內容：表單欄位［表單欄位］，送出按鈕寫［送出按鈕文字］。\n\n外觀（照這些做）：\n- 輸入框、勾選框和按鈕都用微微不規則的手繪感黑色邊框\n- 字用手寫感字型（例如 Short Stack；中文找一個好讀的手寫體）\n- 白底或米白底，欄位上下對齊、間距一致\n- 標籤在欄位上方\n\n互動和狀態：\n- focus 時邊框加粗或換成強調色，仍然看得出手繪感\n- 必填欄位沒填時，在欄位下方用手寫字提示\n- 送出按鈕按下時輕微下沉\n\n手機版：\n- 欄位撐滿寬度，按鈕至少 44px 高\n\n無障礙：\n- 每個欄位都要有 <label>；錯誤訊息用 aria-describedby 連到欄位。\n\n配色和字型：照［我的網站風格］；線條用黑色或深灰，不要用咖啡色。\n\n參考來源：Chris McCormick 的 DoodleCSS（https://github.com/chr15m/doodlecss，MIT 授權）。請用自己的 CSS 寫；如果直接引用 doodle.css，要保留它的 MIT 授權聲明。\n\n交付：一個可以直接在瀏覽器打開的 HTML 檔（CSS 和需要的 JS 寫在同一個檔），用上面的內容填好；最後列出哪些地方是照參考做的、哪些是你自己決定的。",
+  "templateVariables": [
+    {
+      "key": "放在哪裡",
+      "description": "哪個網站的哪一頁、哪個位置，例如作品集首頁的第二段"
+    },
+    {
+      "key": "表單欄位",
+      "description": "要哪些欄位，例如名字、Email、留言、是否訂閱"
+    },
+    {
+      "key": "送出按鈕文字",
+      "description": "例如「送出」"
+    },
+    {
+      "key": "我的網站風格",
+      "description": "沿用網站現有的配色和字型，或指定另一個喜歡的風格（例如 Phantom 的留白感）"
+    }
+  ],
+  "createdAt": "2026-12-24",
+  "updatedAt": "2026-12-24"
+}
