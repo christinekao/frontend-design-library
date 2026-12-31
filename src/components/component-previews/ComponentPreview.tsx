@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { pageItems } from "@/lib/component-prompt.mjs";
 
 /** 元件 Prompt 頁的即時預覽：全部是本站自己寫的 HTML／CSS，沒有複製來源的原始碼或圖片。圖片位置用漸層色塊代替。 */
 const PHOTO = ["cmpv-photo-a", "cmpv-photo-b", "cmpv-photo-c", "cmpv-photo-d", "cmpv-photo-e", "cmpv-photo-f"];
@@ -13,14 +14,37 @@ function Tile() {
   </div>;
 }
 
+const OVERLAY_ITEMS = [
+  { label: "關於", text: "點選單後，內容從中央浮出，背景縮小變暗。" },
+  { label: "作品", text: "每個選單項目打開自己的面板，可以放一張橫幅圖和幾段文字。" },
+  { label: "聯絡", text: "按 Esc、點 ×、或點面板外面都能關掉，焦點會回到剛才按的按鈕。" },
+];
+
 function Overlay() {
-  const [open, setOpen] = useState(false);
-  return <div className={`cmpv-depth ${open ? "is-open" : ""}`}>
-    <div className="cmpv-depth-stage"><b>STUDIO</b><div>{["關於", "作品", "聯絡"].map(x => <button key={x} type="button" onClick={() => setOpen(true)}>{x}</button>)}</div></div>
-    {open && <div className="cmpv-depth-panel" role="dialog" aria-label="浮層內容">
-      <button type="button" className="cmpv-depth-close" onClick={() => setOpen(false)} aria-label="關閉">×</button>
+  const [open, setOpen] = useState<number | null>(null);
+  const openerRef = useRef<HTMLButtonElement | null>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  function close() { setOpen(null); openerRef.current?.focus(); }
+  useEffect(() => {
+    if (open === null) return;
+    closeRef.current?.focus();
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") { e.preventDefault(); close(); return; }
+      if (e.key !== "Tab" || !panelRef.current) return;
+      // 焦點留在面板裡：面板只有關閉鈕可以按
+      e.preventDefault(); closeRef.current?.focus();
+    }
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+  const item = open === null ? null : OVERLAY_ITEMS[open];
+  return <div className={`cmpv-depth ${item ? "is-open" : ""}`} onClick={e => { if (item && !panelRef.current?.contains(e.target as Node)) close(); }}>
+    <div className="cmpv-depth-stage" aria-hidden={item ? true : undefined}><b>STUDIO</b><div>{OVERLAY_ITEMS.map((x, i) => <button key={x.label} type="button" tabIndex={item ? -1 : undefined} onClick={e => { e.stopPropagation(); openerRef.current = e.currentTarget; setOpen(i); }}>{x.label}</button>)}</div></div>
+    {item && <div ref={panelRef} className="cmpv-depth-panel" role="dialog" aria-modal="true" aria-labelledby="cmpv-depth-title">
+      <button ref={closeRef} type="button" className="cmpv-depth-close" onClick={close} aria-label="關閉">×</button>
       <span className={`cmpv-depth-photo ${PHOTO[3]}`}/>
-      <b>關於</b><p>點選單後，內容從中央浮出，背景縮小變暗。</p>
+      <b id="cmpv-depth-title">{item.label}</b><p>{item.text}</p>
     </div>}
   </div>;
 }
@@ -42,16 +66,22 @@ function PostCard() {
 }
 
 function Pagination() {
+  const total = 10;
   const [page, setPage] = useState(1);
-  return <nav className="cmpv-pages" aria-label="分頁">{[1, 2, 3].map(n => <button key={n} type="button" className={page === n ? "is-current" : ""} onClick={() => setPage(n)}>{n}</button>)}<span>…</span>{[8, 9, 10].map(n => <button key={n} type="button" className={page === n ? "is-current" : ""} onClick={() => setPage(n)}>{n}</button>)}<button type="button" className="cmpv-pages-next" onClick={() => setPage(p => Math.min(10, p + 1))}>下一頁</button></nav>;
+  return <nav className="cmpv-pages" aria-label="分頁">
+    {pageItems(page, total).map((n, i) => n === "gap"
+      ? <span key={`gap-${i}`} aria-hidden="true">…</span>
+      : <button key={n} type="button" className={page === n ? "is-current" : ""} aria-current={page === n ? "page" : undefined} aria-label={`第 ${n} 頁`} onClick={() => setPage(n)}>{n}</button>)}
+    <button type="button" className="cmpv-pages-next" disabled={page === total} onClick={() => setPage(p => Math.min(total, p + 1))}>下一頁 ›</button>
+  </nav>;
 }
 
 function Sidebar() {
   const [open, setOpen] = useState(true);
   const [group, setGroup] = useState("作品");
   return <div className={`cmpv-side ${open ? "" : "is-closed"}`}>
-    <aside><input aria-label="搜尋" placeholder="搜尋"/><strong className="cmpv-side-title">選單</strong>{["作品", "文章"].map(g => <div key={g}><button type="button" onClick={() => setGroup(group === g ? "" : g)}>{g}<i className={group === g ? "is-open" : ""}>›</i></button>{group === g && <ul><li>第一項</li><li>第二項</li></ul>}</div>)}</aside>
-    <div className="cmpv-side-main"><button type="button" onClick={() => setOpen(o => !o)}>{open ? "收起側欄" : "打開側欄"}</button><p>內容區</p></div>
+    <nav id="cmpv-side-nav" aria-label="側欄選單" inert={!open || undefined}><input aria-label="搜尋" placeholder="搜尋"/><strong className="cmpv-side-title">選單</strong>{["作品", "文章"].map(g => <div key={g}><button type="button" aria-expanded={group === g} aria-controls={`cmpv-side-${g}`} onClick={() => setGroup(group === g ? "" : g)}>{g}<i className={group === g ? "is-open" : ""} aria-hidden="true">›</i></button>{group === g && <ul id={`cmpv-side-${g}`}><li>第一項</li><li>第二項</li></ul>}</div>)}</nav>
+    <div className="cmpv-side-main"><button type="button" aria-expanded={open} aria-controls="cmpv-side-nav" onClick={() => setOpen(o => !o)}>{open ? "收起側欄" : "打開側欄"}</button><p>內容區</p></div>
   </div>;
 }
 

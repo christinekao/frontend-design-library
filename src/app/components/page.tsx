@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, Archive, Blocks, BookImage, Check, Copy, Heart, ShieldCheck, SwatchBook } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Archive, Blocks, BookImage, Check, Copy, Heart, Link2, ShieldCheck, SwatchBook } from "lucide-react";
 import comp001 from "@/data/components/COMP-001.json";
 import comp002 from "@/data/components/COMP-002.json";
 import comp003 from "@/data/components/COMP-003.json";
@@ -17,6 +17,7 @@ import comp011 from "@/data/components/COMP-011.json";
 import componentRules from "@/data/component-rules.json";
 import componentSources from "@/data/component-sources.json";
 import { ComponentPreview } from "@/components/component-previews/ComponentPreview";
+import { buildPrompt, likedForAi, likedForRepo, likesHash, parseLikesHash, unfilledKeys } from "@/lib/component-prompt.mjs";
 import "../resources/resources.css";
 import "./components.css";
 
@@ -47,33 +48,86 @@ const sourceOf = (id: string) => sources.find(s => s.id === id);
 /** 瀏覽器本機的「喜歡」標記；只存在這個瀏覽器，改名會讓標記消失。 */
 const LIKES_KEY = "design-archive-component-likes-v1";
 
-function fullPrompt(entry: ComponentEntry): string {
-  return `${entry.promptTemplate}\n\n每次都要守的要求：\n${componentRules.rules.map(r => "- " + r).join("\n")}`;
+const rules: string[] = componentRules.rules;
+
+/** 複製到剪貼簿：先用 Clipboard API，不行再用舊的 execCommand（有些 App 內建瀏覽器只吃這個）。成功回傳 true。 */
+async function writeClipboard(text: string): Promise<boolean> {
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* 改用下面的舊方法 */ }
+  try {
+    const area = document.createElement("textarea");
+    area.value = text; area.setAttribute("readonly", ""); area.style.position = "fixed"; area.style.opacity = "0";
+    document.body.appendChild(area); area.select();
+    const ok = document.execCommand("copy");
+    area.remove();
+    return ok;
+  } catch { return false; }
 }
 
 export default function ComponentPromptsPage() {
   const [copied, setCopied] = useState("");
   const [likes, setLikes] = useState<string[]>([]);
   const [filter, setFilter] = useState("all");
+  /** 每個元件填空的內容：{ "COMP-001": { "放在哪裡": "…" } }；只在這次瀏覽，不存。 */
+  const [fills, setFills] = useState<Record<string, Record<string, string>>>({});
+  /** 自動複製失敗時，把文字攤開讓人自己選取複製。 */
+  const [manual, setManual] = useState<{ key: string; label: string; text: string } | null>(null);
+  /** 給讀螢幕軟體的狀態訊息（複製成功、失敗、匯入喜歡）。 */
+  const [announce, setAnnounce] = useState("");
+  /** 從別的裝置帶來的喜歡（網址 #likes=…），等使用者按「加入」。 */
+  const [incoming, setIncoming] = useState<string[]>([]);
+  const manualRef = useRef<HTMLTextAreaElement>(null);
+  function saveLikes(next: string[]) {
+    try { window.localStorage.setItem(LIKES_KEY, JSON.stringify(next)); } catch { /* 存不進去時只留在畫面上 */ }
+  }
   useEffect(() => {
-    try { const saved = JSON.parse(window.localStorage.getItem(LIKES_KEY) || "[]"); if (Array.isArray(saved)) setLikes(saved.filter((x): x is string => typeof x === "string")); }
-    catch { setLikes([]); }
+    let saved: string[] = [];
+    try { const raw = JSON.parse(window.localStorage.getItem(LIKES_KEY) || "[]"); if (Array.isArray(raw)) saved = raw.filter((x): x is string => typeof x === "string"); }
+    catch { saved = []; }
+    setLikes(saved);
+    const fromLink = parseLikesHash(window.location.hash, components.map(c => c.id)).filter(id => !saved.includes(id));
+    if (fromLink.length) setIncoming(fromLink);
   }, []);
+  useEffect(() => { if (manual) manualRef.current?.select(); }, [manual]);
   function toggleLike(id: string) {
     setLikes(prev => {
       const next = prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id];
-      try { window.localStorage.setItem(LIKES_KEY, JSON.stringify(next)); } catch { /* 存不進去時只留在畫面上 */ }
+      saveLikes(next);
       return next;
     });
   }
+  function acceptIncoming(accept: boolean) {
+    if (accept) {
+      setLikes(prev => { const next = [...new Set([...prev, ...incoming])]; saveLikes(next); return next; });
+      setAnnounce(`已把 ${incoming.length} 個喜歡的元件加進這台裝置。`);
+    }
+    setIncoming([]);
+    window.history.replaceState(null, "", window.location.pathname + window.location.search);
+  }
   const isLiked = (c: ComponentEntry) => c.liked || likes.includes(c.id);
-  async function copy(key: string, text: string) {
-    try { await navigator.clipboard.writeText(text); setCopied(key); window.setTimeout(() => setCopied(""), 2200); }
-    catch { setCopied(""); }
+  async function copy(key: string, label: string, text: string) {
+    if (await writeClipboard(text)) {
+      setManual(null); setCopied(key); setAnnounce(`已複製${label}。`);
+      window.setTimeout(() => setCopied(current => current === key ? "" : current), 2200);
+    } else {
+      setCopied(""); setManual({ key, label, text });
+      setAnnounce(`沒辦法自動複製${label}，文字已經選好，請長按或按 Ctrl+C 自己複製。`);
+    }
+  }
+  function setFill(id: string, key: string, value: string) {
+    setFills(prev => ({ ...prev, [id]: { ...prev[id], [key]: value } }));
   }
   const types = useMemo(() => [...new Map(components.map(c => [c.type, c.typeLabel])).entries()], []);
   const visible = components.filter(c => filter === "all" || (filter === "liked" ? isLiked(c) : c.type === filter));
-  const likedIds = components.filter(isLiked).map(c => `${c.id} ${c.name}`);
+  const likedEntries = components.filter(isLiked);
+  const likedNames = likedEntries.map(c => c.name).join("、");
+  function likesLink() {
+    return window.location.origin + window.location.pathname + likesHash(likedEntries.map(c => c.id));
+  }
+  const manualBox = (key: string) => manual?.key === key && <div className="cmp-manual">
+    <p>沒辦法自動複製（有些 App 內建的瀏覽器會擋）。下面的文字已經選好，長按或按 Ctrl+C 複製：</p>
+    <textarea ref={manualRef} readOnly value={manual.text} aria-label={`要複製的${manual.label}`} onFocus={e => e.currentTarget.select()}/>
+    <button type="button" onClick={() => setManual(null)}>收起</button>
+  </div>;
 
   return <div className="app-shell">
     <aside className="sidebar">
@@ -100,10 +154,30 @@ export default function ComponentPromptsPage() {
       <section className="res-controls cmp-controls" aria-label="篩選元件">
         <div className="res-filters">
           <button type="button" className={filter === "all" ? "active" : ""} aria-pressed={filter === "all"} onClick={() => setFilter("all")}>全部</button>
-          <button type="button" className={filter === "liked" ? "active" : ""} aria-pressed={filter === "liked"} onClick={() => setFilter("liked")}>我喜歡的 {likedIds.length}</button>
+          <button type="button" className={filter === "liked" ? "active" : ""} aria-pressed={filter === "liked"} onClick={() => setFilter("liked")}>我喜歡的 {likedEntries.length}</button>
           {types.map(([key, label]) => <button type="button" key={key} className={filter === key ? "active" : ""} aria-pressed={filter === key} onClick={() => setFilter(key)}>{label}</button>)}
         </div>
-        <button type="button" className="cmp-copy-likes" disabled={!likedIds.length} onClick={() => void copy("likes", `我喜歡的元件：${likedIds.join("、")}`)}><Copy size={13}/> {copied === "likes" ? "已複製" : "複製我喜歡的清單"}</button>
+      </section>
+      {incoming.length > 0 && <section className="cmp-incoming" aria-label="從別的裝置帶來的喜歡">
+        <p>這個連結帶了 {incoming.length} 個喜歡的元件：{incoming.map(id => components.find(c => c.id === id)?.name).join("、")}。要加進這台裝置嗎？</p>
+        <div><button type="button" className="cmp-copy" onClick={() => acceptIncoming(true)}>加入</button><button type="button" className="cmp-ghost" onClick={() => acceptIncoming(false)}>不用</button></div>
+      </section>}
+      <section className="cmp-likes" aria-label="我喜歡的元件">
+        <div className="cmp-likes-head">
+          <strong>我喜歡的 {likedEntries.length} 個{likedEntries.length > 0 && <span>：{likedNames}</span>}</strong>
+          <p>愛心只存在這個瀏覽器，換手機、換電腦或問 AI 都看不到。要帶走，用下面的按鈕。</p>
+        </div>
+        <div className="cmp-likes-actions">
+          <button type="button" className="cmp-copy" disabled={!likedEntries.length} onClick={() => void copy("likes-ai", "給 AI 的喜歡清單", likedForAi(likedEntries, rules))}><Copy size={13}/> {copied === "likes-ai" ? "已複製" : "複製給 AI（含完整 Prompt）"}</button>
+          <button type="button" className="cmp-copy" disabled={!likedEntries.length} onClick={() => void copy("likes-repo", "給 Claude 的存檔請求", likedForRepo(likedEntries))}><Copy size={13}/> {copied === "likes-repo" ? "已複製" : "請 Claude 存進 GitHub"}</button>
+          <button type="button" className="cmp-copy" disabled={!likedEntries.length} onClick={() => void copy("likes-link", "帶到其他裝置的連結", likesLink())}><Link2 size={13}/> {copied === "likes-link" ? "已複製" : "複製連結到其他裝置"}</button>
+        </div>
+        <ul className="cmp-likes-help">
+          <li><b>複製給 AI：</b>喜歡的元件連同完整 Prompt，貼給任何 AI 都看得懂。</li>
+          <li><b>請 Claude 存進 GitHub：</b>貼給 Claude，它會把這些元件標成喜歡寫進 repo，以後每台裝置和每個 AI 都看得到（要合併後才會出現在網站上）。</li>
+          <li><b>複製連結：</b>在另一台裝置打開這個連結，會問你要不要把這些喜歡加進去。</li>
+        </ul>
+        {manualBox("likes-ai")}{manualBox("likes-repo")}{manualBox("likes-link")}
       </section>
       <section className="cmp-grid" aria-label="元件">
         {visible.map(entry => { const src = sourceOf(entry.sourceId); const liked = isLiked(entry); return <article key={entry.id} id={entry.id} className="cmp-card">
@@ -115,12 +189,19 @@ export default function ComponentPromptsPage() {
             <p className="cmp-use"><strong>適合</strong>{entry.useWhen.join("、")}</p>
             {src && <p className="cmp-source">來自 <a href={src.demoUrl || src.url} target="_blank" rel="noopener noreferrer">{src.author}・{src.title} <ArrowUpRight size={12}/></a></p>}
             <p className="cmp-basis">{entry.basedOn}</p>
-            <details className="cmp-prompt">
-              <summary>Prompt 模板</summary>
-              <pre>{entry.promptTemplate}</pre>
-              <dl>{entry.templateVariables.map(v => <div key={v.key}><dt>［{v.key}］</dt><dd>{v.description}</dd></div>)}</dl>
+            <details className="cmp-prompt" open={manual?.key === entry.id || undefined}>
+              <summary>填空格，看 Prompt</summary>
+              <div className="cmp-fills">
+                <p>填好的會直接放進 Prompt；沒填的，複製時會請 AI 先問你，不會自己編。</p>
+                {entry.templateVariables.map(v => { const fieldId = `${entry.id}-${v.key}`; return <label key={v.key} htmlFor={fieldId}>
+                  <span>［{v.key}］<small>{v.description}</small></span>
+                  <textarea id={fieldId} rows={1} value={fills[entry.id]?.[v.key] || ""} onChange={e => setFill(entry.id, v.key, e.target.value)}/>
+                </label>; })}
+              </div>
+              <pre>{buildPrompt(entry, rules, fills[entry.id])}</pre>
             </details>
-            <button type="button" className="cmp-copy" onClick={() => void copy(entry.id, fullPrompt(entry))}><Copy size={13}/> {copied === entry.id ? "已複製" : "複製 Prompt"}</button>
+            {(() => { const total = entry.templateVariables.length; const left = unfilledKeys(entry.promptTemplate, fills[entry.id]).length; return <button type="button" className="cmp-copy" onClick={() => void copy(entry.id, `「${entry.name}」的 Prompt`, buildPrompt(entry, rules, fills[entry.id]))}><Copy size={13}/> {copied === entry.id ? "已複製" : `複製 Prompt（已填 ${total - left}/${total}）`}</button>; })()}
+            {manualBox(entry.id)}
           </div>
         </article>; })}
         {visible.length === 0 && <div className="res-empty">還沒有標記喜歡的元件。<button type="button" onClick={() => setFilter("all")}>看全部</button></div>}
@@ -131,6 +212,7 @@ export default function ComponentPromptsPage() {
         <ul>{sources.map(s => <li key={s.id}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.author}・{s.title} <ArrowUpRight size={12}/></a><span>{s.ownerLiked ? "你說過喜歡" : "新找來學習"}</span><small><ShieldCheck size={12}/> {s.license} <a href={s.licenseUrl} target="_blank" rel="noopener noreferrer">授權頁</a>{s.licenseDeedUrl && <> · <a href={s.licenseDeedUrl} target="_blank" rel="noopener noreferrer">CC BY 3.0 條款</a></>}</small><small className="cmp-attribution">署名：{s.attribution}</small></li>)}</ul>
         <small className="cmp-checked">授權和描述在 {componentSources.checkedAt} 查過官方頁面。</small>
       </section>
+      <p className="cmp-sr" role="status" aria-live="polite">{announce}</p>
       <footer>DESIGN ARCHIVE <span>COMPONENT PROMPTS / 小元件與 Prompt 模板 · GitHub JSON · 部分元件設計參考 <a href="https://html5up.net" target="_blank" rel="noopener noreferrer">HTML5 UP</a>（CC BY 3.0）</span><span>2026</span></footer>
     </main>
   </div>;
