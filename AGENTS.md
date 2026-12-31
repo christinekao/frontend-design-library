@@ -25,8 +25,8 @@
 | 小元件與 Prompt 模板 | `src/data/components/COMP-*.json`（一個元件一檔）、學習用範本與授權 `src/data/component-sources.json`、每次都要守的要求 `src/data/component-rules.json`、預覽 `src/components/component-previews/`、填空與複製的邏輯 `src/lib/component-prompt.mjs`；`liked` 只在擁有者親口說喜歡時改成 `true`（同時把 `status` 改成 `confirmed`），不要替擁有者挑 |
 | 給 AI 工具讀的風格說明 | `styles/`：從 `styles/index.json` 找風格，用法見 `styles/choose-style.md` |
 | 網站圖片 | `public/assets/`，來源說明在 `README.md` |
-| 架構、資料格式、怎麼新增一筆 | `docs/ARCHITECTURE.md` |
-| 啟動、部署、回滾、故障排除 | `docs/OPERATIONS.md` |
+| 架構、資料格式、怎麼新增一筆 | `docs/dev/ARCHITECTURE.md`（`docs/dev/` 只在本機） |
+| 啟動、部署、回滾、故障排除 | `docs/dev/OPERATIONS.md`（`docs/dev/` 只在本機） |
 | 這次和上次在做什麼、現況 | `DEVNOTE.md` |
 | 決策與待決策 | `DECISIONS.md` |
 | bug | `BUGS.md`（出現第一個才建） |

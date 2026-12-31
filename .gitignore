@@ -54,7 +54,9 @@ storage_state.json
 /DEVNOTE.md
 /DECISIONS.md
 /BUGS.md
-/docs/plans/
+# docs/ 只有 product/ 進 git
+/docs/*
+!/docs/product/
 
 # Next.js 自動產生（next dev／build／typegen）
 next-env.d.ts

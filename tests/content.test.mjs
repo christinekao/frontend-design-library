@@ -89,7 +89,7 @@ test("元件 Prompt：欄位齊全、來源和預覽都對得上，模板用到�
 
 test("Markdown 的相對連結都存在", () => {
   const files = ["README.md", "AGENTS.md"];
-  for (const dir of ["docs", "styles"]) {
+  for (const dir of ["docs/product", "styles"].filter((d) => existsSync(d))) {
     for (const name of readdirSync(dir, { recursive: true })) {
       if (name.endsWith(".md")) files.push(join(dir, name));
     }
